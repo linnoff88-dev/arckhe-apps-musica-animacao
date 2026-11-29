@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clima — player de demonstração</title>
+<meta name="description" content="Player de demonstração do kit apps-musica-animacao: música gerada por código e animação em loop feita com Kling ou Agnes.">
+<style>
+  :root{--bg:#0c0c10;--card:#16161ecc;--line:#27273099;--txt:#e9e9ee;--mut:#b8b8c4;--am:#FACC15;--tinta:#1a1206;color-scheme:dark}
+  *{box-sizing:border-box} html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+  video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:opacity .6s}
+  .painel{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;width:min(560px,calc(100% - 32px));background:var(--card);
+    border:1px solid var(--line);border-radius:16px;padding:16px;backdrop-filter:blur(10px)}
+  h1{margin:0 0 4px;font-size:1.2rem} p{margin:0;color:var(--mut);font-size:.9rem}
+  .linha{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+  button{font:inherit;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#0f0f15cc;color:var(--txt);cursor:pointer}
+  button.on{background:var(--am);border-color:var(--am);color:var(--tinta);font-weight:700}
+  .rot{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+  input[type=range]{accent-color:var(--am);width:120px}
+</style>
+</head>
+<body>
+<video id="v" muted loop playsinline autoplay></video>
+<div class="painel">
+  <h1 id="tit">Foco</h1>
+  <p>Música feita por código neste kit (use fone: a batida binaural precisa dos dois ouvidos). Animação de 5 s em loop.</p>
+  <div class="linha"><span class="rot">Clima</span>
+    <button data-clima="foco" class="on">Foco</button><button data-clima="relaxar">Relaxar</button></div>
+  <div class="linha"><span class="rot">Animação</span>
+    <button data-ferr="kling" class="on">Kling</button><button data-ferr="agnes">Agnes</button></div>
+  <div class="linha"><button id="play">▶ Tocar música</button><span class="rot">Volume</span><input id="vol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volume"></div>
+</div>
+<audio id="a" loop preload="none"></audio>
+<script>
+(function(){
+  var clima='foco', ferr='kling', v=document.getElementById('v'), a=document.getElementById('a');
+  var NOMES={foco:'Foco',relaxar:'Relaxar'};
+  function aplica(){
+    var ext=v.canPlayType('video/mp4; codecs="avc1.42E01E"')?'.mp4':'.webm';
+    v.src='midia/'+clima+'-'+ferr+ext; v.play().catch(function(){});
+    var tocando=!a.paused; a.src='midia/'+clima+'.mp3'; if(tocando) a.play();
+    document.getElementById('tit').textContent=NOMES[clima]+' · '+(ferr==='kling'?'Kling':'Agnes');
+    document.querySelectorAll('[data-clima]').forEach(function(b){b.classList.toggle('on',b.dataset.clima===clima)});
+    document.querySelectorAll('[data-ferr]').forEach(function(b){b.classList.toggle('on',b.dataset.ferr===ferr)});
+  }
+  document.querySelectorAll('[data-clima]').forEach(function(b){b.onclick=function(){clima=b.dataset.clima;aplica()}});
+  document.querySelectorAll('[data-ferr]').forEach(function(b){b.onclick=function(){ferr=b.dataset.ferr;aplica()}});
+  document.getElementById('play').onclick=function(){
+    if(a.paused){ if(!a.src) a.src='midia/'+clima+'.mp3'; a.play(); this.textContent='❚❚ Pausar música'; }
+    else { a.pause(); this.textContent='▶ Tocar música'; }
+  };
+  document.getElementById('vol').oninput=function(){a.volume=+this.value}; a.volume=.6;
+  aplica();
+})();
+</script>
+</body>
+</html>

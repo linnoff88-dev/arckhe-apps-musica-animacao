@@ -1,0 +1,4 @@
+>> 1 clipe(s) de 5s (agnes-video-2.5-flash, 1:1)
+  [clipe-01.mp4] job task_xAoxxowlCXYsdct2T1kqUUeAa0d2Yatl
+  [clipe-01.mp4] 5.2s
+>> /home/nmaldaner/projetos/apps-musica-animacao/comparacao/resultados/relaxar/agnes/video-5s.mp4 · 5.0s · folha /home/nmaldaner/projetos/apps-musica-animacao/comparacao/resultados/relaxar/agnes/contato.jpg (conferir o texto da arte)
