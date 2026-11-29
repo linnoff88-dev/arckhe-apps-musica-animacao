@@ -41,7 +41,7 @@ Mais pedidos: [prompts/PEDIDOS.md](prompts/PEDIDOS.md).
 | Resolução | 1080p | 720p |
 | Emenda do loop (1 = perfeita) | 0,98 a 0,99 | 0,70 a 0,84 (0,90 com esmaecido) |
 | Movimento | sutil (quase parado) | mais vivo |
-| Marca d'água | sim, "KlingAI 3.0" | não |
+| Marca d'água | a versão sem marca vem junto na resposta (o kit baixa essa) | não |
 
 Detalhes e método: [comparacao/RESULTADO.md](comparacao/RESULTADO.md).
 

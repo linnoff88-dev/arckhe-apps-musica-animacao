@@ -144,7 +144,7 @@ roda `.github/workflows/pages.yml` (`gh run list --limit 3` → `completed succe
 |---|---|---|
 | Agnes: `HTTP 400 keyframe mode cannot set aspect_ratio` | a API mudou em 29/11/2026 | use o `imagem_video.py` atualizado (não manda `aspect_ratio` no keyframe) |
 | Agnes: o vídeo não volta à imagem no fim | sem `--loop`, só clipes do meio fecham na imagem | rode com `--loop` |
-| Kling: marca "KlingAI 3.0" no canto | veio assim no plano Pro em 29/11/2026 | recorte, cubra no player ou confira as regras do seu plano |
+| Kling: marca "KlingAI 3.0" no canto | o link pego foi o `url` (com marca) | use o `urlWithoutWatermark` da resposta; o `comparar.sh` já faz isso |
 | O player mostra só a cor de fundo | navegador sem H.264 e sem o `.webm` | gere os dois formatos (passo 5) |
 | A faixa estala ao repetir | arquivo cortado à mão depois de gerado | use a faixa inteira: o gerador já funde o fim no começo |
 

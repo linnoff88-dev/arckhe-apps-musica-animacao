@@ -13,7 +13,8 @@ reg(){ echo "$(date +%s) $*" >> "$OUT/tempos.log"; }
 ( reg "kling inicio"
   kling image_to_video --model kling-video-v3_0 --image "$IMG" --tailImage "$IMG" --duration 5 --resolution 1080p \
         --enable_audio false --poll 900 -q "$PROMPT" > "$OUT/kling/resposta.json" 2>&1
-  URL=$(python3 -c "import json,re,sys;t=open(sys.argv[1]).read();m=re.findall(r'https://[^\"\s]+\.mp4[^\"\s]*',t);print(m[0] if m else '')" "$OUT/kling/resposta.json")
+  # a resposta traz "url" (com marca d'água) e "urlWithoutWatermark": baixa o sem marca
+  URL=$(grep -o '"urlWithoutWatermark": *"[^"]*"' "$OUT/kling/resposta.json" | head -1 | sed 's/.*: *"//; s/"$//')
   [ -n "$URL" ] && curl -sL "$URL" -o "$OUT/kling/loop.mp4"
   reg "kling fim $([ -s "$OUT/kling/loop.mp4" ] && echo ok || echo falhou)" ) &
 

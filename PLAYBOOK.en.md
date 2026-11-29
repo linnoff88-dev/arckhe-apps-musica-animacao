@@ -2,8 +2,8 @@
 
 ## 1. What you will build
 
-For each mood in your app (focus, relax, sleep…): a **soundtrack** made with code, looping with no audible cut, and a 5 s looping **animated
-background**, made from an image in Kling or Agnes. At the end, a player that puts the two together.
+For each mood in your app (focus, relax, sleep…): a **soundtrack** made with code, looping with no cut, and a 5 s looping
+**animated background**, made from an image in Kling or Agnes. At the end, a player that puts the two together.
 
 ```
 mood ──► musica/gerar_musica.py ──► foco.mp3 (1 min to 2 h, seamless loop)
@@ -21,7 +21,7 @@ mood ──► musica/gerar_musica.py ──► foco.mp3 (1 min to 2 h, seamless
 | ffmpeg | 6.x (mp3, mp4, webm) |
 | Kling (optional) | `kling` CLI 0.2.1, logged into your account (`kling login`) |
 | Agnes (optional) | `videos-agnes` project with its API key |
-| Claude Code or Codex | to build your own mood through the requests |
+| Claude Code or Codex | to build your own mood from the requests |
 
 Cost (29/11/2026): music and player, zero. Kling: 40 credits per 5 s video (v3.0, 1080p). Agnes: US$ 0.
 Tested on Linux (Ubuntu). Kling and Agnes use the internet; everything else runs offline.
@@ -36,13 +36,13 @@ apps-musica-animacao/
 ├── comparacao/
 │   ├── cenas/<clima>.png     background image (16:9)
 │   ├── prompts/<clima>.txt   the motion sentence, in English
-│   ├── comparar.sh           animates the same scene in Kling and Agnes and measures the time
+│   ├── comparar.sh           animates the same scene in Kling and Agnes and times it
 │   ├── resultados/<clima>/{kling,agnes}/loop.mp4 and tempos.log
 │   └── RESULTADO.md          the measured comparison
 ├── player/
 │   ├── index.html            player: background video, music, mood and tool switching
 │   └── midia/                <clima>-<ferramenta>.mp4 and .webm, <clima>.mp3
-└── testes/player.mjs         browser test for the player
+└── testes/player.mjs         player test in the browser
 ```
 
 ## 4. Steps
@@ -78,9 +78,9 @@ CLIMAS = {
 ### Step 3 — The image for each mood · 🤖 Claude Code/Codex
 
 ```text
-Generate a 16:9 image for the [foco] mood, in a soft cinematic illustration style, with no text or logo, with a
+Generate a 16:9 image for the [foco] mood, soft cinematic illustration style, with no text or logo, with a
 stable composition (nothing cut off at the edges), and save it to comparacao/cenas/foco.png. Also write
-comparacao/prompts/foco.txt: one sentence in English describing what moves (e.g.: rain on the window, steam from the cup), ending
+comparacao/prompts/foco.txt: one sentence in English describing what moves (e.g. rain on the window, steam from the cup), ending
 with "Static camera, no people, no text."
 ```
 Check: `ls comparacao/cenas comparacao/prompts` shows both files for the mood.
@@ -89,7 +89,7 @@ Check: `ls comparacao/cenas comparacao/prompts` shows both files for the mood.
 
 Kling (subscription), one mood:
 ```bash
-kling account -q                     # credits before
+kling account -q                     # créditos antes
 kling image_to_video --model kling-video-v3_0 --image comparacao/cenas/foco.png --tailImage comparacao/cenas/foco.png \
   --duration 5 --resolution 1080p --enable_audio false --poll 900 -q "$(cat comparacao/prompts/foco.txt)"
 ```
@@ -98,7 +98,7 @@ Agnes, the same mood:
 cd ~/projetos/videos-agnes && python3 imagem_video.py ~/projetos/meu-clima/comparacao/cenas/foco.png \
   --segundos 5 --loop --saida ~/projetos/meu-clima/comparacao/resultados/foco/agnes --prompt "$(cat ~/projetos/meu-clima/comparacao/prompts/foco.txt)"
 ```
-Both at once, measuring the time: `bash comparacao/comparar.sh foco`.
+Both at once, timing them: `bash comparacao/comparar.sh foco`.
 Check: `comparacao/resultados/foco/tempos.log` ends with `kling fim ok` and `agnes fim ok`.
 
 Measure the loop seam (1 = perfect):
@@ -108,7 +108,7 @@ ffmpeg -loglevel error -y -i $f -vframes 1 -s 1280x720 /tmp/a.png
 ffmpeg -loglevel error -y -sseof -0.1 -i $f -vframes 1 -s 1280x720 /tmp/b.png
 ffmpeg -i /tmp/a.png -i /tmp/b.png -lavfi ssim -f null - 2>&1 | grep -o "All:[0-9.]*"
 ```
-Check: Kling gave `All:0.98`; below ~0.9 the seam is visible. To hide it, crossfade the end into the beginning:
+Check: Kling gave `All:0.98`; below ~0.9 the seam shows. To hide it, crossfade the end into the beginning:
 ```bash
 ffmpeg -i loop.mp4 -filter_complex "[0]split[a][b];[b]trim=0:0.5,setpts=PTS-STARTPTS[c];[a][c]xfade=transition=fade:duration=0.5:offset=4.5" -an loop-suave.mp4
 ```
@@ -123,9 +123,9 @@ for c in foco relaxar; do for t in kling agnes; do
   ffmpeg -loglevel error -y -i player/midia/$c-$t.mp4 -c:v libvpx-vp9 -b:v 0 -crf 36 -an player/midia/$c-$t.webm
 done; cp saida/$c.mp3 player/midia/; done
 python3 -m http.server 18767 --bind 127.0.0.1 &
-NODE_PATH=<node_modules with playwright> node testes/player.mjs http://127.0.0.1:18767/player/
+NODE_PATH=<node_modules com playwright> node testes/player.mjs http://127.0.0.1:18767/player/
 ```
-Check: three `ok` lines (video loads, mood and tool switching works, music plays).
+Check: three `ok` lines (video loads, mood and tool switching, music plays).
 Why MP4 **and** WebM: open-source Chromium (without H.264) only plays WebM; the player picks on its own with `canPlayType`.
 
 ### Step 6 — Put it in your app · 🤖 Claude Code/Codex
@@ -138,18 +138,18 @@ so it opens without internet, on phone and computer.
 Nothing runs on its own: the music and videos are generated once and stay as files. Publishing the player: each `git push`
 runs `.github/workflows/pages.yml` (`gh run list --limit 3` → `completed success`).
 
-## 6. When something goes wrong
+## 6. When things go wrong
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Agnes: `HTTP 400 keyframe mode cannot set aspect_ratio` | the API changed on 29/11/2026 | use the updated `imagem_video.py` (does not send `aspect_ratio` in keyframe mode) |
-| Agnes: the video does not return to the image at the end | without `--loop`, only the middle clips close on the image | run with `--loop` |
-| Kling: "KlingAI 3.0" watermark in the corner | it came that way on the Pro plan on 29/11/2026 | crop it, cover it in the player or check the rules of your plan |
-| The player only shows the background color | browser without H.264 and the `.webm` is missing | generate both formats (step 5) |
-| The track clicks when it repeats | file cut by hand after being generated | use the whole track: the generator already blends the end into the beginning |
+| Agnes: `HTTP 400 keyframe mode cannot set aspect_ratio` | the API changed on 29/11/2026 | use the updated `imagem_video.py` (it does not send `aspect_ratio` in keyframe mode) |
+| Agnes: the video does not return to the image at the end | without `--loop`, only middle clips close on the image | run with `--loop` |
+| Kling: "KlingAI 3.0" mark in the corner | the link taken was `url` (watermarked) | use `urlWithoutWatermark` from the response; `comparar.sh` already does this |
+| The player shows only the background color | browser without H.264 and the `.webm` is missing | generate both formats (step 5) |
+| The track clicks when it repeats | file trimmed by hand after being generated | use the whole track: the generator already blends the end into the beginning |
 
 ## 7. Next steps
 
 - New mood (request 3) and long track (request 2).
 - Put the player in your personal app with [apps-free](https://github.com/inematds/apps-free).
-- Before relying on a Claude app, see what locks it in: [claudeapps-armadilha](https://github.com/inematds/claudeapps-armadilha).
+- Before depending on a Claude app, see what locks you into it: [claudeapps-armadilha](https://github.com/inematds/claudeapps-armadilha).
