@@ -4,36 +4,37 @@
 -->
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>O clima do seu app — música por código e animação com Kling ou Agnes</title>
-<meta name="description" content="Kit grátis do INEMA. Trilha feita por código, livre de direitos, e fundo animado a partir de uma imagem no Kling ou no Agnes, testados lado a lado com custo, tempo e qualidade medidos.">
+<meta name="description" content="Kit grátis do ARCKHÉ AI. Trilha feita por código, livre de direitos, e fundo animado a partir de uma imagem no Kling ou no Agnes, testados lado a lado com custo, tempo e qualidade medidos.">
 <meta property="og:title" content="O clima do seu app — Kling × Agnes medidos">
-<meta property="og:description" content="A música sai do código. O fundo ganha movimento. Kling e Agnes, medidos. Kit grátis no inema.club, direto na internet.">
-<meta property="og:image" content="https://inematds.github.io/apps-musica-animacao/guia/assets/banner.jpg">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/apps-musica-animacao/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/apps-musica-animacao/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/apps-musica-animacao/guia/es/">
+<meta property="og:description" content="A música sai do código. O fundo ganha movimento. Kling e Agnes, medidos. Kit grátis no https://linnoff88-dev.github.io/arckhe-apps-musica-animacao, direto na internet.">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/../capa/capa.png">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
-    --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
-    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
-    --link:#FACC15; --foco:#FACC15;
-    --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a; --dash:#4b4b5a;
+    --txt:#e8e6e0; --mut:#9a97a8;
+    --fill:#6C67BD; --tinta:#0a0a14;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#6C67BD;                      /* amarelo como letra: só no escuro */
+    --link:#6C67BD; --foco:#6C67BD;
+    --dica:#1a1a2e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309;
+    --amb-t:#1a1a22; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   *{box-sizing:border-box}
@@ -43,7 +44,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -55,7 +56,7 @@
   .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .lang{display:inline-flex;gap:2px}
   .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
   .lang a.on{color:var(--txt);background:var(--bg2)}
@@ -64,11 +65,11 @@
   .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start;padding-top:40px;padding-bottom:56px}
   .hero h1{letter-spacing:-.03em}
   .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
-  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  body.light .nome{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .25em}
   .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.04}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -161,7 +162,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -198,7 +199,7 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
   .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
@@ -280,12 +281,12 @@
   .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
   .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
   .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
-  body.light .ping{fill:#854d0e}
-  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  body.light .ping{fill:#6C67BD}
+  .tok{fill:var(--amb)} body.light .tok{fill:#6C67BD}
   .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
   .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
-  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
-  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  :root{--amb:#6C67BD;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#6C67BD;--bad:#A83426;--nd:#ffffff;--ndon:#6C67BD}
   .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
   .h-top{grid-area:top}.h-bot{grid-area:bot}
   .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -362,9 +363,9 @@
 
 <div class="topo"><div class="wrap">
   <span class="marca">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao" target="_blank" rel="noopener">ARCKHÉ AI</a>
     <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao" target="_blank" rel="noopener">PRO</a>
   </span>
   <nav class="menu" aria-label="Seções">
     <a href="#jeitos">As 3 peças</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#video">Vídeos</a><a href="#prova">Medido</a>
@@ -384,12 +385,12 @@
     </h1>
     <p class="lead">Você quer um app, uma live de estudo ou um vídeo calmo com trilha própria e um fundo que se mexe, sem pagar banco de músicas nem estúdio. Aqui a trilha sai de um programa que você roda, livre de direitos, e a animação sai de uma imagem no Kling ou no Agnes (duas ferramentas de IA que transformam uma imagem em vídeo). Testamos os dois com a mesma imagem e medimos custo, tempo, emenda do loop e movimento.</p>
   </div>
-  <figure class="f2"><img src="assets/banner.jpg" alt="O clima do seu app: música por código e animação com Kling ou Agnes" width="1400" height="788"></figure>
+  <figure class="f2"><img src="../capa/capa.png" alt="O clima do seu app: música por código e animação com Kling ou Agnes" width="1400" height="788"></figure>
   <div class="h-bot">
     <div class="cta">
       <a class="btn" href="#comecar" onclick="var c=document.getElementById('copiar');if(c)c.click()">Copiar o pedido e começar
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-      <a class="btn ghost" href="https://inematds.github.io/apps-musica-animacao/player/" target="_blank" rel="noopener">Ouvir e ver o player</a>
+      <a class="btn ghost" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/player/" target="_blank" rel="noopener">Ouvir e ver o player</a>
     </div>
     <ul class="fatos">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit grátis e aberto. Sem programar: você cola um pedido no Claude Code ou no Codex (IAs que trabalham numa pasta do seu computador).</span></li>
@@ -433,7 +434,7 @@
 </div></section>
 
 <section id="passos"><div class="wrap">
-  <figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="O clima do seu app: música por código, batida binaural, chuva de fundo, animação Kling, animação Agnes e player no app" loading="lazy" width="1400" height="788"></figure>
+  <figure class="largo topo-sec"><img src="assets/../capa/capa.png" alt="O clima do seu app: música por código, batida binaural, chuva de fundo, animação Kling, animação Agnes e player no app" loading="lazy" width="1400" height="788"></figure>
   <hr class="risco">
   <p class="kicker">Como funciona</p>
   <h2>Do clima escolhido ao player tocando, em 4 passos</h2>
@@ -458,7 +459,7 @@
     <article class="passo">
       <header><span class="n">4</span><h3>Tudo entra no player</h3></header>
       <div class="quem"><span class="tag ia">A IA</span><p>Monta o player: o vídeo de fundo, a música, os botões de clima e o volume. Ele funciona no navegador e entra no seu app.</p></div>
-      <p class="porque"><span>Por quê</span>Para virar app no celular e no computador sem depender do Claude, use junto o kit <a href="https://inematds.github.io/apps-free/guia/" target="_blank" rel="noopener">apps-free</a>.</p>
+      <p class="porque"><span>Por quê</span>Para virar app no celular e no computador sem depender do Claude, use junto o kit <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/" target="_blank" rel="noopener">apps-free</a>.</p>
     </article>
   </div>
 </div></section>
@@ -576,7 +577,7 @@
       <h3>Você precisa de</h3>
       <ul class="lista sim">
         <li><div><strong>O Claude Code ou o Codex.</strong><span>É nelas que você cola o pedido. Se faltar algum programa no computador, a IA avisa e pede o seu sim.</span></div></li>
-        <li><div><strong>Para animar, uma das duas contas.</strong><span>Kling (assinatura com créditos, em kling.ai) ou Agnes AI (uma chave de acesso que o serviço dá a quem tem conta, usada pelo kit videos-agnes, que a IA instala junto; no teste, o uso saiu de graça; veja o <a href="https://inematds.github.io/videos-agnes/guia/" target="_blank" rel="noopener">guia do Agnes</a>).</span></div></li>
+        <li><div><strong>Para animar, uma das duas contas.</strong><span>Kling (assinatura com créditos, em kling.ai) ou Agnes AI (uma chave de acesso que o serviço dá a quem tem conta, usada pelo kit videos-agnes, que a IA instala junto; no teste, o uso saiu de graça; veja o <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/" target="_blank" rel="noopener">guia do Agnes</a>).</span></div></li>
         <li><div><strong>Fone de ouvido.</strong><span>Para ouvir a batida binaural.</span></div></li>
       </ul>
     </div>
@@ -605,13 +606,13 @@
       <button class="btn" id="copiar" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
     </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/apps-musica-animacao (README, PLAYBOOK.md, musica/, comparacao/ e player/). Quero música e animação para o meu app, nestes climas: [EX.: foco, relaxar]. (1) Gere a trilha de cada clima com musica/gerar_musica.py (uma prévia de 1 minuto primeiro; a faixa longa só depois do meu ok). (2) Para cada clima, gere a imagem de fundo (se você não gera imagem, me diga e eu trago uma minha) e escreva a frase de movimento em inglês, no formato de comparacao/prompts/. (3) Me mostre o custo de animar com o Kling (créditos da minha assinatura) e com o Agnes, e espere eu escolher. (4) Monte tudo num player como o player/index.html. Não gaste créditos nem publique nada sem o meu sim.</pre>
+<pre id="pedidoTxt">Leia o repositório https://github.com/linnoff88-dev/arckhe-apps-musica-animacao (README, PLAYBOOK.md, musica/, comparacao/ e player/). Quero música e animação para o meu app, nestes climas: [EX.: foco, relaxar]. (1) Gere a trilha de cada clima com musica/gerar_musica.py (uma prévia de 1 minuto primeiro; a faixa longa só depois do meu ok). (2) Para cada clima, gere a imagem de fundo (se você não gera imagem, me diga e eu trago uma minha) e escreva a frase de movimento em inglês, no formato de comparacao/prompts/. (3) Me mostre o custo de animar com o Kling (créditos da minha assinatura) e com o Agnes, e espere eu escolher. (4) Monte tudo num player como o player/index.html. Não gaste créditos nem publique nada sem o meu sim.</pre>
   </div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3">
-    <div class="bloco"><h3>Quer só ver e ouvir, sem instalar?</h3><p class="mut">Abra o <a href="https://inematds.github.io/apps-musica-animacao/player/" target="_blank" rel="noopener">player de demonstração</a>, troque entre foco e relaxar e entre Kling e Agnes, e toque a música com fone.</p></div>
-    <div class="bloco"><h3>Onde está o kit?</h3><p class="mut">Não há instalador: o kit é o gerador de trilha, a comparação, o player e os pedidos, tudo na pasta pública do projeto no GitHub: <a href="https://github.com/inematds/apps-musica-animacao" target="_blank" rel="noopener">github.com/inematds/apps-musica-animacao</a></p></div>
-    <div class="bloco"><h3>É técnico?</h3><p class="mut">O manual da pasta vazia ao clima pronto, os comandos e os testes estão no <a href="https://github.com/inematds/apps-musica-animacao/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">PLAYBOOK</a> e no <a href="https://github.com/inematds/apps-musica-animacao#instalação-técnica" target="_blank" rel="noopener">README</a>.</p></div>
+    <div class="bloco"><h3>Quer só ver e ouvir, sem instalar?</h3><p class="mut">Abra o <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/player/" target="_blank" rel="noopener">player de demonstração</a>, troque entre foco e relaxar e entre Kling e Agnes, e toque a música com fone.</p></div>
+    <div class="bloco"><h3>Onde está o kit?</h3><p class="mut">Não há instalador: o kit é o gerador de trilha, a comparação, o player e os pedidos, tudo na pasta pública do projeto no GitHub: <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-apps-musica-animacao</a></p></div>
+    <div class="bloco"><h3>É técnico?</h3><p class="mut">O manual da pasta vazia ao clima pronto, os comandos e os testes estão no <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">PLAYBOOK</a> e no <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao#instalação-técnica" target="_blank" rel="noopener">README</a>.</p></div>
   </div>
 </div></div></section>
 
@@ -648,7 +649,7 @@
 
 <section class="fecho"><div class="wrap">
   <h2>E você: qual clima o seu app ou a sua live precisa ter?</h2>
-  <p>Ouça o player e veja outros kits grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+  <p>Ouça o player e veja outros kits grátis no <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao" target="_blank" rel="noopener">https://linnoff88-dev.github.io/arckhe-apps-musica-animacao</a>, direto na internet.</p>
   <div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div>
 </div></section>
 
@@ -656,9 +657,9 @@
 
 <footer><div class="wrap">
   <nav aria-label="Rodapé">
-    <span>apps-musica-animacao — o clima do seu app · kit do INEMA</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <a href="https://github.com/inematds/apps-musica-animacao" target="_blank" rel="noopener">GitHub</a>
+    <span>apps-musica-animacao — o clima do seu app · kit do ARCKHÉ AI</span>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">Tema claro</button>
 </div></footer>

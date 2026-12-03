@@ -1,6 +1,6 @@
-[kling] Uploading local file: /home/nmaldaner/projetos/apps-musica-animacao/comparacao/cenas/foco.png
+[kling] Uploading local file: /home/nmaldaner/projetos/arckhe-apps-musica-animacao/comparacao/cenas/foco.png
 [kling] Uploaded -> https://s16-kling.klingai.com/kimg/EMXN1y8qRQoGdXBsb2FkEg55bGFiLXN0dW50LXNncBorYWdlbnRfdXBsb2FkLzE3OTU5Mzc5NDMvQWFLbFRPcjNKMC9mb2NvLnBuZw.origin?x-kcdn-pid=112372
-[kling] Uploading local file: /home/nmaldaner/projetos/apps-musica-animacao/comparacao/cenas/foco.png
+[kling] Uploading local file: /home/nmaldaner/projetos/arckhe-apps-musica-animacao/comparacao/cenas/foco.png
 [kling] Uploaded -> https://s15-kling.klingai.com/kimg/EMXN1y8qRQoGdXBsb2FkEg55bGFiLXN0dW50LXNncBorYWdlbnRfdXBsb2FkLzE3OTU5Mzc5NTAvRTN3azBuSVdVYS9mb2NvLnBuZw.origin?x-kcdn-pid=112372
 [kling] image_to_video -> model=kling-video-v3_0 (from who_am_i)
 [kling] who_am_i argument declaration: prompt(required), duration(default 5, allowed 3|4|5|6|7|8|9|10|11|12|13|14|15), resolution(default 1080p, allowed 720p|1080p|4k), imageCount(default 1, allowed 1|2|3|4), prefer_multi_shots(default true, allowed true|false), enable_audio(default true, allowed true|false), elements

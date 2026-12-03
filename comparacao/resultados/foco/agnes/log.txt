@@ -1,4 +1,4 @@
 >> 1 clipe(s) de 5s (agnes-video-2.5-flash, 1:1)
   [clipe-01.mp4] job task_EG4HHFLgv07LgDaxSSCQsgtwCitblprP
   [clipe-01.mp4] 5.2s
->> /home/nmaldaner/projetos/apps-musica-animacao/comparacao/resultados/foco/agnes/video-5s.mp4 · 5.0s · folha /home/nmaldaner/projetos/apps-musica-animacao/comparacao/resultados/foco/agnes/contato.jpg (conferir o texto da arte)
+>> /home/nmaldaner/projetos/arckhe-apps-musica-animacao/comparacao/resultados/foco/agnes/video-5s.mp4 · 5.0s · folha /home/nmaldaner/projetos/arckhe-apps-musica-animacao/comparacao/resultados/foco/agnes/contato.jpg (conferir o texto da arte)

@@ -1,6 +1,6 @@
 # apps-musica-animacao — o clima do seu app
 
-[![O clima do seu app: música por código e animação com Kling ou Agnes](guia/assets/banner.jpg)](https://inematds.github.io/apps-musica-animacao/guia/)
+[![O clima do seu app: música por código e animação com Kling ou Agnes](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -14,14 +14,14 @@ player de demonstração, pedidos prontos e o manual da pasta vazia ao clima pro
 
 ## 📖 Guia de uso
 
-Guia: **https://inematds.github.io/apps-musica-animacao/guia/** · Player ao vivo: **https://inematds.github.io/apps-musica-animacao/player/**
+Guia: **https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/** · Player ao vivo: **https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/player/**
 
 ## Para começar (sem programar)
 
 Abra o Claude Code ou o Codex numa pasta nova e cole:
 
 ```text
-Leia o repositório https://github.com/inematds/apps-musica-animacao (README, PLAYBOOK.md, musica/, comparacao/ e
+Leia o repositório https://github.com/linnoff88-dev/arckhe-apps-musica-animacao (README, PLAYBOOK.md, musica/, comparacao/ e
 player/). Quero música e animação para o meu app, nestes climas: [EX.: foco, relaxar]. (1) Gere a trilha de cada clima
 com musica/gerar_musica.py (uma prévia de 1 minuto primeiro; a faixa longa só depois do meu ok). (2) Para cada clima,
 gere a imagem de fundo (se você não gera imagem, me diga e eu trago uma minha) e escreva a frase de movimento em
@@ -52,7 +52,7 @@ Detalhes e método: [comparacao/RESULTADO.md](comparacao/RESULTADO.md).
 Manual completo: **[PLAYBOOK.md](PLAYBOOK.md)**.
 
 ```bash
-git clone https://github.com/inematds/apps-musica-animacao && cd apps-musica-animacao
+git clone https://github.com/linnoff88-dev/arckhe-apps-musica-animacao && cd apps-musica-animacao
 pip install numpy                                           # única dependência do gerador
 python3 -m unittest discover -s musica -v                   # 7 testes
 python3 musica/gerar_musica.py --listar                     # foco, relaxar, dormir
@@ -99,10 +99,10 @@ NODE_PATH=<node_modules com playwright> node testes/player.mjs http://127.0.0.1:
 | 2 | Animação | `comparacao/comparar.sh <cena>` (Kling pela assinatura + Agnes) → `RESULTADO.md` | ⚙️ |
 | 3 | Música | `musica/gerar_musica.py` + testes (6) | ⚙️ |
 | 4 | Player | `player/` + `testes/player.mjs` | 🧠 ⚙️ |
-| 5 | Guia | PT → `inema-traduz` → EN/ES; revisor independente | 🧠 |
+| 5 | Guia | PT → `arckhe-traduz` → EN/ES; revisor independente | 🧠 |
 | 6 | Publicar | `git push` (Pages publica guia e player) + portal | 🧠 |
 | 7 | Vídeos | explicavideo + reel r7ex no lives3; embed no `#video` | 🧠 ⚙️ |
-| 8 | Telegram | tópico no INEMA.MUSICAL | 🧠 |
+| 8 | Telegram | tópico no ARCKHÉ AI.MUSICAL | 🧠 |
 
 ## Roadmap · Playbook · Kit
 
@@ -115,4 +115,4 @@ A música gerada é sua (código próprio, sem samples). Imagens e vídeos gerad
 
 ---
 
-Kit grátis do [INEMA.CLUB](https://inema.club).
+Kit grátis do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-apps-musica-animacao).

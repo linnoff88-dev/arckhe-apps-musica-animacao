@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedidos — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:2.5rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:.5rem auto;max-width:700px}
+.wrap{max-width:820px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.25rem;margin:1.5rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.2rem}
+.wrap li{margin:.4rem 0}
+.wrap a{color:#697B93}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>Pedidos</h1><p>ARCKHÉ AI</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/prompts/">Prompts</a><a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/docs/">Docs</a></div>
+<div class="wrap">
+<p>Cole no Claude Code ou no Codex, numa pasta sua. Nenhum pedido gasta crédito nem publica nada antes do seu sim.</p>
+<h2>1. Montar o clima do meu app (o pedido do guia)</h2>
+<pre>
+Leia o repositório https://github.com/linnoff88-dev/arckhe-apps-musica-animacao (README, PLAYBOOK.md, musica/, comparacao/ e
+player/). Quero música e animação para o meu app, nestes climas: [EX.: foco, relaxar]. (1) Gere a trilha de cada clima
+com musica/gerar_musica.py (uma prévia de 1 minuto primeiro; a faixa longa só depois do meu ok). (2) Para cada clima,
+gere a imagem de fundo (se você não gera imagem, me diga e eu trago uma minha) e escreva a frase de movimento em
+inglês, no formato de comparacao/prompts/. (3) Me mostre o custo
+de animar com o Kling (créditos da minha assinatura) e com o Agnes, e espere eu escolher. (4) Monte tudo num player como
+o player/index.html. Não gaste créditos nem publique nada sem o meu sim.
+</pre>
+<h2>2. Faixa longa para o dia todo</h2>
+<pre>
+Gere com musica/gerar_musica.py a faixa de [clima] com [60] minutos, com chuva, e grave .mp3 também. Antes, me diga o
+tamanho do arquivo. Confira que ela começa e termina sem corte (o teste test_loop_sem_corte cobre isso).
+</pre>
+<h2>3. Um clima novo</h2>
+<pre>
+Crie um clima novo chamado [nome] no gerar_musica.py: me proponha a batida (em Hz), a nota de base e os acordes, com uma
+frase explicando por que combinam com [atividade]. Acrescente o clima nos testes e rode os testes.
+</pre>
+<h2>4. Animar com o Kling (minha assinatura)</h2>
+<pre>
+Anime comparacao/cenas/[cena].png com o Kling pela CLI kling (modelo kling-video-v3_0, 5 s, primeiro e último quadro
+iguais, sem áudio), com o prompt de comparacao/prompts/[cena].txt. Antes, rode kling account e me diga os créditos
+que vai gastar. Depois, meça a emenda do loop como em comparacao/RESULTADO.md.
+</pre>
+<h2>5. Animar com o Agnes</h2>
+<pre>
+Anime comparacao/cenas/[cena].png com o Agnes (videos-agnes/imagem_video.py --segundos 5 --loop) com o prompt de
+comparacao/prompts/[cena].txt. Depois, se a emenda aparecer, cruze o fim com o começo (fade de 0,5 s) com o ffmpeg.
+</pre>
+<h2>6. Pôr no app</h2>
+<pre>
+Coloque o player deste kit dentro do meu app [caminho], com os climas que escolhi. Se o app for do Claude, siga o kit
+apps-free (https://github.com/linnoff88-dev/apps-free) para ele funcionar sem internet, no celular e no computador.
+</pre>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/">arckhe-apps-musica-animacao</a></div>
+</body>
+</html>

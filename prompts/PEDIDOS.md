@@ -5,7 +5,7 @@ Cole no Claude Code ou no Codex, numa pasta sua. Nenhum pedido gasta crédito ne
 ## 1. Montar o clima do meu app (o pedido do guia)
 
 ```text
-Leia o repositório https://github.com/inematds/apps-musica-animacao (README, PLAYBOOK.md, musica/, comparacao/ e
+Leia o repositório https://github.com/linnoff88-dev/arckhe-apps-musica-animacao (README, PLAYBOOK.md, musica/, comparacao/ e
 player/). Quero música e animação para o meu app, nestes climas: [EX.: foco, relaxar]. (1) Gere a trilha de cada clima
 com musica/gerar_musica.py (uma prévia de 1 minuto primeiro; a faixa longa só depois do meu ok). (2) Para cada clima,
 gere a imagem de fundo (se você não gera imagem, me diga e eu trago uma minha) e escreva a frase de movimento em
@@ -47,5 +47,5 @@ comparacao/prompts/[cena].txt. Depois, se a emenda aparecer, cruze o fim com o c
 
 ```text
 Coloque o player deste kit dentro do meu app [caminho], com os climas que escolhi. Se o app for do Claude, siga o kit
-apps-free (https://github.com/inematds/apps-free) para ele funcionar sem internet, no celular e no computador.
+apps-free (https://github.com/linnoff88-dev/apps-free) para ele funcionar sem internet, no celular e no computador.
 ```
