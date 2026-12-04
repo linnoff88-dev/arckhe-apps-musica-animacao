@@ -78,7 +78,7 @@ CLIMAS = {
 ### Passo 3 — A imagem de cada clima · 🤖 Claude Code/Codex
 
 ```text
-Gere uma imagem 16:9 para o clima [foco], estilo ilustração carckhetográfica suave, sem texto nem logotipo, com
+Gere uma imagem 16:9 para o clima [foco], estilo ilustração cinematográfica suave, sem texto nem logotipo, com
 composição estável (nada cortado na borda), e salve em comparacao/cenas/foco.png. Escreva também
 comparacao/prompts/foco.txt: uma frase em inglês do que se mexe (ex.: chuva no vidro, vapor da xícara), terminando
 com "Static camera, no people, no text."
@@ -130,7 +130,7 @@ Por que MP4 **e** WebM: o Chromium aberto (sem H.264) só toca o WebM; o player 
 
 ### Passo 6 — Pôr no seu app · 🤖 Claude Code/Codex
 
-Pedido 6 de `prompts/PEDIDOS.md`. Se o app é do Claude, siga o kit [apps-free](https://github.com/linnoff88-dev/apps-free)
+Pedido 6 de `prompts/PEDIDOS.md`. Se o app é do Claude, siga o kit [apps-free](https://github.com/linnoff88-dev/arckhe-apps-free)
 para ele abrir sem internet, no celular e no computador.
 
 ## 5. Agendamento e monitoramento
@@ -151,5 +151,5 @@ roda `.github/workflows/pages.yml` (`gh run list --limit 3` → `completed succe
 ## 7. Próximos passos
 
 - Clima novo (pedido 3) e faixa longa (pedido 2).
-- Ponha o player no app pessoal com o [apps-free](https://github.com/linnoff88-dev/apps-free).
-- Antes de depender de um app do Claude, veja o que o prende: [claudeapps-armadilha](https://github.com/linnoff88-dev/claudeapps-armadilha).
+- Ponha o player no app pessoal com o [apps-free](https://github.com/linnoff88-dev/arckhe-apps-free).
+- Antes de depender de um app do Claude, veja o que o prende: [claudeapps-armadilha](https://github.com/linnoff88-dev/arckhe-claudeapps-armadilha).

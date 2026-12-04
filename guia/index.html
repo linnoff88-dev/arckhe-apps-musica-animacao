@@ -1,671 +1,35 @@
-<!DOCTYPE html>
-<!--
-  Guia (PT) do kit apps-musica-animacao. Versões: en/ e es/. Medições de 29/11/2026: comparacao/RESULTADO.md.
--->
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O clima do seu app — música por código e animação com Kling ou Agnes</title>
-<meta name="description" content="Kit grátis do ARCKHÉ AI. Trilha feita por código, livre de direitos, e fundo animado a partir de uma imagem no Kling ou no Agnes, testados lado a lado com custo, tempo e qualidade medidos.">
-<meta property="og:title" content="O clima do seu app — Kling × Agnes medidos">
-<meta property="og:description" content="A música sai do código. O fundo ganha movimento. Kling e Agnes, medidos. Kit grátis no https://linnoff88-dev.github.io/arckhe-apps-musica-animacao, direto na internet.">
-<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/../capa/capa.png">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/es/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a; --dash:#4b4b5a;
-    --txt:#e8e6e0; --mut:#9a97a8;
-    --fill:#6C67BD; --tinta:#0a0a14;      /* amarelo como preenchimento + letra sobre ele */
-    --amb-t:#6C67BD;                      /* amarelo como letra: só no escuro */
-    --link:#6C67BD; --foco:#6C67BD;
-    --dica:#1a1a2e; --dica-b:#6C67BD;
-    --sky:#697B93; --pro:#cbd5e1;
-    color-scheme:dark;
-  }
-  body.light{
-    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
-    --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --link:#6C67BD; --foco:#1a1a22;
-    --dica:#6C67BD; --dica-b:#6C67BD;
-    --sky:#697B93; --pro:#b45309;
-    color-scheme:light;
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
-  p{margin:0}
-  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
-  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
-  svg{flex:none}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  .col{max-width:760px}
-  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-  /* barra do topo: só a marca e o idioma */
-  .topo{border-bottom:1px solid var(--line)}
-  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
-  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
-  .marca{display:inline-flex;align-items:center;gap:7px}
-  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
-  .lang{display:inline-flex;gap:2px}
-  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
-  .lang a.on{color:var(--txt);background:var(--bg2)}
-
-  /* TOPO: o teste dos 5 segundos acontece aqui */
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start;padding-top:40px;padding-bottom:56px}
-  .hero h1{letter-spacing:-.03em}
-  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
-  body.light .nome{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .25em}
-  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.04}
-  .manchete .l{display:block;text-wrap:balance}
-  .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
-  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
-  body.light a.btn{text-decoration:none}
-  .btn svg{width:18px;height:18px}
-  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
-  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
-  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
-  .fatos li{display:flex;gap:10px;align-items:flex-start}
-  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
-
-  /* caixa de imagem que ainda não existe */
-  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
-  .ph svg{width:26px;height:26px}
-  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
-  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
-  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
-  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
-  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
-  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
-  .antesdepois .lado span{font-size:.9rem;max-width:none}
-  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
-
-  /* seções */
-  section{padding:68px 0;border-top:1px solid var(--line)}
-  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
-  .sub{color:var(--mut);margin-top:12px;max-width:38em}
-
-  /* passos: todos com a mesma forma */
-  .passos{margin-top:34px;display:grid;gap:16px}
-  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
-  .passo > *{min-width:0}
-  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
-  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
-  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
-  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
-  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
-  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
-  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
-  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
-  .ph-passo{aspect-ratio:4/3}
-  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
-  .dica b{font-family:Sora,sans-serif;font-weight:600}
-
-  /* vídeos: dois curtos, em pé */
-  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
-  .ph-short{aspect-ratio:9/16;padding:14px}
-
-  /* precisa / não faz */
-  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
-  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
-  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
-  .lista{list-style:none;margin:0;padding:0}
-  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
-  .lista li:first-child{border-top:none}
-  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
-  .lista.sim svg{color:var(--txt)}
-  .lista strong{font-weight:600;display:block}
-  .lista span{color:var(--mut);font-size:.97rem}
-
-  /* começar */
-  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
-  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
-  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
-  .tres p{padding-top:.2em}
-  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
-  .pedido-barra p{font-size:.95rem;color:var(--mut)}
-  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
-  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
-  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
-
-  /* perguntas */
-  .faq{margin-top:26px;border-top:1px solid var(--line)}
-  .faq details{border-bottom:1px solid var(--line)}
-  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
-  .faq details[open] summary::after{content:"\2212"}
-  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
-
-  /* fecho */
-  .fecho{text-align:center}
-  .fecho h2{max-width:20em;margin:0 auto}
-  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
-  .fecho .cta{justify-content:center}
-
-  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
-  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
-  footer a{color:var(--mut)}
-  footer a.arckhe{color:var(--sky)}
-  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
-
-  @media (max-width:900px){
-    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
-    .antesdepois{aspect-ratio:16/10}
-    .passo{grid-template-columns:1fr;gap:18px}
-    .ph-passo{aspect-ratio:16/9}
-    .duas{grid-template-columns:1fr}
-    section{padding:52px 0}
-  }
-  @media (max-width:480px){
-    .wrap{padding:0 16px}
-    .nome{margin-bottom:12px;font-size:.875rem}
-    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
-    .lead{margin-top:16px}
-    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
-    .fatos{margin-top:20px}
-    .passo,.bloco{padding:18px}
-    .quem{grid-template-columns:1fr;gap:7px}
-    .tag{margin-top:0}
-    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
-    .videos{grid-template-columns:1fr 1fr;gap:12px}
-    .ph-short{padding:10px}
-    .pedido-barra .btn{width:100%}
-  }
-  /* ===== v2 completo: o que voltou ===== */
-  :root{--azul:#3B9EFF}
-  body.light{--azul:#0b63c4}
-  .topo .wrap{flex-wrap:wrap}
-  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
-  .menu a{color:var(--mut);font-weight:600}
-  .menu a:hover{color:var(--txt)}
-  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
-  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
-  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
-  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
-  .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
-  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
-  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-  /* públicos */
-  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
-  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
-  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
-  .pub .usa b{color:var(--amb-t)}
-  /* passos sem imagem: uma coluna */
-  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .passo{grid-template-columns:1fr;display:block}
-  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
-  .analogia b{font-family:Sora,sans-serif;font-weight:600}
-  /* três jeitos */
-  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
-  .jeito:first-child{border-color:var(--fill)}
-  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-  .jeito h3{font-size:1.35rem;font-weight:800}
-  .jeito .bom{font-weight:600}
-  .jeito p{font-size:.97rem}
-  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
-  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
-  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
-  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
-  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
-  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
-  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
-  /* silêncio / bilhete */
-  .bloco p + p{margin-top:12px}
-  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
-  .mut{color:var(--mut);font-size:.97rem}
-  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
-  .bloco .lista{margin:8px 0 12px}
-  /* vídeos */
-  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
-  .short{margin:0}
-  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
-  .short img{width:100%;height:100%;object-fit:cover;display:block}
-  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
-  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
-  /* prova */
-  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
-  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
-  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
-  .numero span{color:var(--mut);font-size:.93rem}
-  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
-  @media (max-width:900px){
-    .publicos,.jeitos{grid-template-columns:1fr}
-    .passos{grid-template-columns:1fr}
-    .numeros{grid-template-columns:1fr 1fr}
-    .menu{display:none}
-  }
-  @media (max-width:480px){
-    .numeros{grid-template-columns:1fr}
-    .videos{grid-template-columns:1fr 1fr}
-  }
-  .largo.m{max-width:760px}
-  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
-  .hero .wrap{align-items:stretch}
-  .hero-img{display:flex}
-  .hero-img img{width:100%;height:100%;object-fit:cover}
-  .largo.topo-sec{margin:0 0 40px}
-  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
-  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
-  .diag svg{width:100%;height:auto;display:block}
-  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
-  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
-  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
-  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
-  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
-  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
-  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
-  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
-  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
-  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
-  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
-  body.light .ping{fill:#6C67BD}
-  .tok{fill:var(--amb)} body.light .tok{fill:#6C67BD}
-  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
-  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
-  :root{--amb:#6C67BD;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
-  body.light{--amb:#6C67BD;--bad:#A83426;--nd:#ffffff;--ndon:#6C67BD}
-  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
-  .h-top{grid-area:top}.h-bot{grid-area:bot}
-  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
-  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
-  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
-  .h-bot .lead{margin-top:0}
-  /* fluxo do vigia ao lado dos 4 passos */
-  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
-  .fluxo-diag{position:sticky;top:16px}
-  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
-  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
-  .jeito .diag{margin-bottom:6px}
-  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
-  @media (max-width:900px){
-    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
-    .fluxo{grid-template-columns:1fr}
-    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
-  }
-  /* v2.3 */
-  .hero .wrap{align-items:start}
-  .h-top .lead{margin-top:18px}
-  .h-bot{align-self:start}
-  .hero .f1{align-self:start}
-  .hero .f2{align-self:start;margin-top:8px}
-  .fluxo-baixo{max-width:420px;margin:26px auto 0}
-  .passos{grid-template-columns:1fr !important;max-width:860px}
-  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
-  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
-  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
-  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
-  .questao:first-of-type{border-top:none;padding-top:0}
-  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
-  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
-  .questao .sub{margin-top:12px}
-  @media (max-width:900px){
-    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
-  }
-  /* v2.4: respiro */
-  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
-  .largo.topo-sec{margin:0}
-  #jeitos .jeitos{gap:24px;margin-top:32px}
-  #jeitos .tabela-wrap{margin-top:48px}
-  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
-  #jeitos .diags3{gap:24px}
-  @media (max-width:640px){
-    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
-    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
-  }
-  /* v2.5 */
-  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
-  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
-  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
-  .tres-j b{color:var(--amb-t)}
-  .jeitos-l{display:grid;gap:40px;margin-top:32px}
-  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
-  .jl-txt{display:flex;flex-direction:column;gap:12px}
-  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-  .jl-txt h3{font-size:1.5rem;font-weight:800}
-  .jl-txt .bom{font-weight:600}
-  .jl-txt .origem{color:var(--mut);font-size:.9rem}
-  .jl-txt .analogia{margin-top:4px}
-  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
-  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
-  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
-  .quem-img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
-  .vid{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--bg2);display:block}
-  .amostras{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px}
-  .amostras audio{width:100%}
-  .amostras .kicker-s{margin:6px 0 0;text-align:left}
-</style>
-</head>
-<body>
-
-<div class="topo"><div class="wrap">
-  <span class="marca">
-    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao" target="_blank" rel="noopener">ARCKHÉ AI</a>
-    <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao" target="_blank" rel="noopener">PRO</a>
-  </span>
-  <nav class="menu" aria-label="Seções">
-    <a href="#jeitos">As 3 peças</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#video">Vídeos</a><a href="#prova">Medido</a>
-  </nav>
-  <span class="lang" aria-label="Idioma">
-    <a class="on" href="./" aria-current="true">PT</a>
-    <a href="en/">EN</a>
-    <a href="es/">ES</a>
-  </span>
-</div></div>
-
-<header class="hero" id="top"><div class="wrap">
-  <div class="h-top">
-    <h1>
-      <span class="marcao"><span class="vigia">O clima</span> <span class="esp">do seu app ou da sua live</span></span><span class="vh">: </span>
-      <span class="manchete"><span class="l">A música sai do código.</span> <span class="l">O fundo ganha movimento.</span> <span class="l"><em>Kling e Agnes, medidos.</em></span></span>
-    </h1>
-    <p class="lead">Você quer um app, uma live de estudo ou um vídeo calmo com trilha própria e um fundo que se mexe, sem pagar banco de músicas nem estúdio. Aqui a trilha sai de um programa que você roda, livre de direitos, e a animação sai de uma imagem no Kling ou no Agnes (duas ferramentas de IA que transformam uma imagem em vídeo). Testamos os dois com a mesma imagem e medimos custo, tempo, emenda do loop e movimento.</p>
-  </div>
-  <figure class="f2"><img src="../capa/capa.png" alt="O clima do seu app: música por código e animação com Kling ou Agnes" width="1400" height="788"></figure>
-  <div class="h-bot">
-    <div class="cta">
-      <a class="btn" href="#comecar" onclick="var c=document.getElementById('copiar');if(c)c.click()">Copiar o pedido e começar
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-      <a class="btn ghost" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/player/" target="_blank" rel="noopener">Ouvir e ver o player</a>
-    </div>
-    <ul class="fatos">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit grátis e aberto. Sem programar: você cola um pedido no Claude Code ou no Codex (IAs que trabalham numa pasta do seu computador).</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A música não custa nada. A animação: Kling gasta créditos da sua assinatura; Agnes saiu de graça no teste.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Testado em 29/11/2026: duas cenas, mesma imagem e mesmo pedido nos dois, com os números abaixo.</span></li>
-    </ul>
-  </div>
-  <figure class="f1"><img src="assets/hero.jpg" alt="Fones de ouvido e um celular envoltos por uma onda de luz azul" width="1100" height="619"></figure>
-</div></header>
-
-<main>
-
-<section id="resumo"><div class="wrap"><div class="col">
-  <p class="kicker">Em uma frase</p>
-  <p class="frase"><strong>Você quer que o seu app tenha clima: uma trilha que ajuda a concentrar e um fundo vivo, feitos por você.</strong> Este kit gratuito traz:</p>
-  <ul class="tres-j">
-    <li><b>o gerador de trilha</b>: foco, relaxar e dormir, com batida binaural e chuva, em loop sem corte (repete sem você perceber onde recomeça);</li>
-    <li><b>a comparação Kling × Agnes</b>: a mesma imagem animada nos dois, com custo, tempo e qualidade medidos;</li>
-    <li><b>um player de demonstração</b> e o manual da pasta vazia ao clima pronto.</li>
-  </ul>
-  <p class="mut">Batida binaural: cada ouvido recebe um tom um pouco diferente, e a diferença vira um pulso que se sente com fone. É música para concentração e relaxamento, não tratamento médico.</p>
-</div></div></section>
-
-<section id="quem"><div class="wrap">
-  <p class="kicker">Para quem</p>
-  <h2>É para você se…</h2>
-  <div class="publicos">
-    <article class="pub"><img class="quem-img" src="assets/quem-criador.jpg" alt="Criadora de conteúdo com fones de ouvido edita um vídeo calmo no notebook, sorrindo" loading="lazy" width="760" height="507">
-      <h3>Você cria vídeo ou live calma</h3>
-      <p>Precisa de trilha sem direito autoral e de um fundo que se mexe para horas de transmissão. No programa de transmissão (como o OBS), o player do kit entra como uma página dentro da cena e repete o loop pelo tempo que a live durar.</p>
-      <p class="usa">Usa: <b>a trilha e o loop</b></p></article>
-    <article class="pub"><img class="quem-img" src="assets/quem-dev.jpg" alt="Desenvolvedor monta um app de foco com uma animação de chuva no monitor" loading="lazy" width="760" height="507">
-      <h3>Você está fazendo um app de foco</h3>
-      <p>Quer o clima pronto para pôr no app, com os arquivos leves e um player que já funciona no navegador.</p>
-      <p class="usa">Usa: <b>o player e o manual</b></p></article>
-    <article class="pub"><img class="quem-img" src="assets/quem-estudante.jpg" alt="Estudante com fones estuda à noite com um app de música de foco aberto no celular" loading="lazy" width="760" height="507">
-      <h3>Você quer a sua trilha de estudo</h3>
-      <p>Uma hora de foco, sem anúncio e sem assinatura de streaming, que você gera e guarda no celular.</p>
-      <p class="usa">Usa: <b>o gerador de trilha</b></p></article>
-  </div>
-</div></section>
-
-<section id="passos"><div class="wrap">
-  <figure class="largo topo-sec"><img src="assets/../capa/capa.png" alt="O clima do seu app: música por código, batida binaural, chuva de fundo, animação Kling, animação Agnes e player no app" loading="lazy" width="1400" height="788"></figure>
-  <hr class="risco">
-  <p class="kicker">Como funciona</p>
-  <h2>Do clima escolhido ao player tocando, em 4 passos</h2>
-  <p class="sub">Você cola um pedido (em Na prática). A IA gera uma prévia, mostra o custo da animação e só gasta depois do seu sim.</p>
-  <div class="passos">
-    <article class="passo">
-      <header><span class="n">1</span><h3>Escolha os climas</h3></header>
-      <div class="quem"><span class="tag">Você</span><p>Diz para que é o app: foco, relaxar, dormir, ou um clima seu.</p></div>
-      <p class="porque"><span>Por quê</span>Cada clima tem um pulso e um ritmo de acordes diferentes.</p>
-    </article>
-    <article class="passo">
-      <header><span class="n">2</span><h3>A trilha sai do código</h3></header>
-      <div class="quem"><span class="tag vigia">O programa</span><p>Gera a trilha do clima: acordes longos, batida binaural e chuva se você quiser, de 1 minuto a 2 horas, que repete sem você ouvir a emenda.</p></div>
-      <p class="porque"><span>Por quê</span>Sem trechos de músicas de outras pessoas (samples) e sem banco de músicas: a trilha é sua e não tem direito autoral de ninguém.</p>
-    </article>
-    <article class="passo">
-      <header><span class="n">3</span><h3>A imagem ganha movimento</h3></header>
-      <div class="quem"><span class="tag ia">A IA</span><p>Faz a imagem de fundo (o Codex gera imagem; no Claude Code, use uma imagem sua ou peça ao Codex) e escreve a frase do que se mexe (a chuva no vidro, o vapor da xícara).</p></div>
-      <div class="quem"><span class="tag">Você</span><p>Escolhe Kling ou Agnes, vendo o custo de cada um. Você pede um vídeo de 5 segundos que comece e termine na imagem: o Kling cumpre quase perfeito; no Agnes a emenda aparece e se suaviza depois.</p></div>
-      <p class="porque"><span>Por quê</span>5 segundos em loop viram horas de fundo, sem pesar no app.</p>
-    </article>
-    <article class="passo">
-      <header><span class="n">4</span><h3>Tudo entra no player</h3></header>
-      <div class="quem"><span class="tag ia">A IA</span><p>Monta o player: o vídeo de fundo, a música, os botões de clima e o volume. Ele funciona no navegador e entra no seu app.</p></div>
-      <p class="porque"><span>Por quê</span>Para virar app no celular e no computador sem depender do Claude, use junto o kit <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/" target="_blank" rel="noopener">apps-free</a>.</p>
-    </article>
-  </div>
-</div></section>
-
-<section id="jeitos"><div class="wrap">
-  <p class="kicker">As 3 peças</p>
-  <h2>A trilha e as duas ferramentas de animação, lado a lado</h2>
-  <p class="sub">As animações abaixo são os vídeos de verdade do teste: a mesma imagem e o mesmo pedido nas duas ferramentas.</p>
-  <div class="jeitos-l">
-    <article class="jeito-l">
-      <div class="jl-diag"><div class="amostras">
-        <p class="kicker-s">Foco (1 min)</p><audio controls preload="none" src="../amostras/foco.mp3"></audio>
-        <p class="kicker-s">Relaxar, com chuva (1 min)</p><audio controls preload="none" src="../amostras/relaxar.mp3"></audio>
-      </div></div>
-      <div class="jl-txt">
-        <p class="num">Peça 1</p>
-        <h3>A trilha feita por código</h3>
-        <p class="bom">Um programa gera a música de cada clima. Ouça com fone.</p>
-        <p>Acordes longos que se fundem um no outro, um pulso diferente em cada ouvido (14 batidas por segundo no foco, 10 no relaxar, 4 no dormir) e chuva opcional. É som ambiente para fundo, não uma canção com melodia.</p>
-        <p class="analogia"><b>Como no dia a dia:</b> o barulho de chuva que muita gente põe para estudar. Aqui você faz o seu, do tamanho que quiser.</p>
-        <ul class="chips"><li>custo zero</li><li>1 min a 2 h</li><li>livre de direitos</li></ul>
-      </div>
-    </article>
-    <article class="jeito-l">
-      <div class="jl-diag"><video class="vid" autoplay muted loop playsinline preload="metadata" aria-label="Animação do Kling: escrivaninha com chuva na janela, em loop"><source src="../player/midia/foco-kling.webm" type="video/webm"><source src="../player/midia/foco-kling.mp4" type="video/mp4"></video>
-        <p class="legenda">Kling · foco · 5 s em loop</p></div>
-      <div class="jl-txt">
-        <p class="num">Peça 2</p>
-        <h3>Animação com o Kling</h3>
-        <p class="bom">Loop quase perfeito, em alta resolução, com movimento discreto.</p>
-        <p>O último quadro volta quase igual ao primeiro, então a repetição não aparece. A chuva e o vapor se mexem pouco. No teste, cada vídeo de 5 segundos gastou 40 créditos da assinatura. O Kling entrega o arquivo com e sem marca d'água; o kit baixa o sem marca.</p>
-        <p class="analogia"><b>Como no dia a dia:</b> o quadro com um leve movimento na parede de um café. Calmo, e você nem percebe onde recomeça.</p>
-        <ul class="chips"><li>40 créditos por vídeo</li><li>alta resolução (1080p)</li><li>arquivo sem marca</li></ul>
-      </div>
-    </article>
-    <article class="jeito-l">
-      <div class="jl-diag"><video class="vid" autoplay muted loop playsinline preload="metadata" aria-label="Animação do Agnes: escrivaninha com chuva na janela, em loop"><source src="../player/midia/foco-agnes.webm" type="video/webm"><source src="../player/midia/foco-agnes.mp4" type="video/mp4"></video>
-        <p class="legenda">Agnes · foco · 5 s em loop</p></div>
-      <div class="jl-txt">
-        <p class="num">Peça 3</p>
-        <h3>Animação com o Agnes</h3>
-        <p class="bom">De graça no teste, sem marca e com mais movimento.</p>
-        <p>A chuva escorre e os vagalumes piscam com mais vida. Em troca, o fim não volta exatamente ao começo e a emenda aparece. Um esmaecido de meio segundo (o fim se dissolve no começo) resolve boa parte (números em Medido).</p>
-        <p class="analogia"><b>Como no dia a dia:</b> o GIF animado: mais vivo, mas às vezes você vê o pulo de quando ele recomeça.</p>
-        <ul class="chips"><li>US$ 0</li><li>resolução média (720p)</li><li>sem marca</li></ul>
-      </div>
-    </article>
-  </div>
-
-  <div class="tabela-wrap">
-  <table class="tabela">
-    <thead><tr><th></th><th>Kling</th><th>Agnes</th></tr></thead>
-    <tbody>
-      <tr><th>Custo</th><td>40 créditos por vídeo de 5 s (assinatura)</td><td>US$ 0</td></tr>
-      <tr><th>Tempo para gerar</th><td>cerca de 3 minutos</td><td>cerca de 3 minutos</td></tr>
-      <tr><th>Resolução</th><td>1920 × 1080</td><td>1260 × 720</td></tr>
-      <tr><th>Emenda do loop</th><td>quase invisível</td><td>aparece; melhora com o esmaecido</td></tr>
-      <tr><th>Movimento</th><td>discreto</td><td>mais vivo</td></tr>
-      <tr><th>Marca d'água</th><td>a versão sem marca vem junto; o kit baixa essa</td><td>não</td></tr>
-    </tbody>
-  </table>
-  </div>
-</div></section>
-
-<section id="importantes"><div class="wrap">
-  <p class="kicker">Questões importantes</p>
-  <h2>Quatro coisas para saber antes de começar</h2>
-
-  <div class="questao">
-  <h3 class="q-tit"><span>1</span>Kling ou Agnes: qual eu uso?</h3>
-  <p class="sub">Depende do que pesa mais para você.</p>
-  <div class="duas">
-    <div class="bloco"><h3>Kling</h3><p>Quando o fundo vai repetir o dia inteiro e a emenda não pode aparecer, e você quer alta resolução.</p></div>
-    <div class="bloco"><h3>Agnes</h3><p>Quando você quer mais movimento, sem marca e sem gastar crédito, e aceita suavizar a emenda com o esmaecido.</p></div>
-  </div>
-  <p class="analogia"><b>Como no dia a dia:</b> escolher entre o táxi e o ônibus. Os dois chegam; um custa mais e é mais suave, o outro é de graça e balança mais.</p>
-  </div>
-
-  <div class="questao">
-  <h3 class="q-tit"><span>2</span>Música feita por código soa bem?</h3>
-  <p class="sub">Para fundo, sim. Para canção, não.</p>
-  <div class="duas">
-    <div class="bloco"><h3>O que ela é</h3><p>Som ambiente: acordes longos, pulso e chuva. Feito para ficar ao fundo enquanto você trabalha, sem chamar atenção.</p></div>
-    <div class="bloco"><h3>O que ela não é</h3><p>Não tem melodia, voz nem bateria. Ouça as duas amostras acima antes de decidir.</p></div>
-  </div>
-  <p class="analogia"><b>Como no dia a dia:</b> o ventilador ligado para dormir. Ninguém escuta o ventilador; ele só cobre o resto.</p>
-  </div>
-
-  <div class="questao">
-  <h3 class="q-tit"><span>3</span>A batida binaural faz efeito?</h3>
-  <p class="sub">É música para concentrar e relaxar, não remédio.</p>
-  <div class="duas">
-    <div class="bloco"><h3>Como funciona</h3><p>Cada ouvido recebe um tom um pouco diferente; o cérebro percebe a diferença como um pulso. Só funciona com fone de ouvido.</p></div>
-    <div class="bloco"><h3>O que o kit não diz</h3><p>O kit não promete efeito no cérebro nem trata nada. Ele só gera o som, com o pulso exato que você escolher.</p></div>
-  </div>
-  <p class="analogia"><b>Como no dia a dia:</b> a música calma da sala de espera. Ajuda a criar o clima; não cura ninguém.</p>
-  </div>
-
-  <div class="questao">
-  <h3 class="q-tit"><span>4</span>De quem são a música e os vídeos?</h3>
-  <p class="sub">A música é sua. Imagem e vídeo seguem as regras de quem gerou.</p>
-  <div class="duas">
-    <div class="bloco"><h3>Música</h3><p>Sai de código próprio, sem samples de ninguém: você pode usar no app, em vídeo e em live.</p></div>
-    <div class="bloco"><h3>Imagem e animação</h3><p>Seguem os termos de cada serviço (o gerador da imagem, o Kling, o Agnes). Confira antes de vender o app.</p></div>
-  </div>
-  <p class="analogia"><b>Como no dia a dia:</b> a foto que você tirou é sua; a que veio do banco de imagens tem a licença do banco.</p>
-  </div>
-</div></section>
-
-<section id="precisa"><div class="wrap">
-  <p class="kicker">Antes de começar</p>
-  <h2>O que você precisa ter, e o que o kit não promete</h2>
-  <div class="duas">
-    <div class="bloco">
-      <h3>Você precisa de</h3>
-      <ul class="lista sim">
-        <li><div><strong>O Claude Code ou o Codex.</strong><span>É nelas que você cola o pedido. Se faltar algum programa no computador, a IA avisa e pede o seu sim.</span></div></li>
-        <li><div><strong>Para animar, uma das duas contas.</strong><span>Kling (assinatura com créditos, em kling.ai) ou Agnes AI (uma chave de acesso que o serviço dá a quem tem conta, usada pelo kit videos-agnes, que a IA instala junto; no teste, o uso saiu de graça; veja o <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/" target="_blank" rel="noopener">guia do Agnes</a>).</span></div></li>
-        <li><div><strong>Fone de ouvido.</strong><span>Para ouvir a batida binaural.</span></div></li>
-      </ul>
-    </div>
-    <div class="bloco">
-      <h3>O kit não promete</h3>
-      <ul class="lista">
-        <li><div><strong>Canção com melodia.</strong><span>A trilha é som ambiente.</span></div></li>
-        <li><div><strong>Que os preços fiquem iguais.</strong><span>Créditos do Kling e a gratuidade do Agnes são de 29/11/2026.</span></div></li>
-        <li><div><strong>Que o Kling sempre entregue a versão sem marca.</strong><span>Ela veio no teste de 29/11/2026 (plano Pro); confira as regras do seu plano.</span></div></li>
-      </ul>
-    </div>
-  </div>
-</div></section>
-
-<section id="comecar"><div class="wrap"><div class="col">
-  <p class="kicker">Na prática</p>
-  <h2>Para começar, cole este pedido na sua IA</h2>
-  <ol class="tres">
-    <li><p>Abra o Claude Code ou o Codex numa pasta nova do seu computador.</p></li>
-    <li><p>Cole o pedido e troque os climas pelos do seu app.</p></li>
-    <li><p>Ouça a prévia, veja o custo da animação e diga sim ao que quiser.</p></li>
-  </ol>
-  <div class="pedido">
-    <div class="pedido-barra">
-      <p>O texto é para a IA. Você não precisa entender, só copiar.</p>
-      <button class="btn" id="copiar" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
-    </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/linnoff88-dev/arckhe-apps-musica-animacao (README, PLAYBOOK.md, musica/, comparacao/ e player/). Quero música e animação para o meu app, nestes climas: [EX.: foco, relaxar]. (1) Gere a trilha de cada clima com musica/gerar_musica.py (uma prévia de 1 minuto primeiro; a faixa longa só depois do meu ok). (2) Para cada clima, gere a imagem de fundo (se você não gera imagem, me diga e eu trago uma minha) e escreva a frase de movimento em inglês, no formato de comparacao/prompts/. (3) Me mostre o custo de animar com o Kling (créditos da minha assinatura) e com o Agnes, e espere eu escolher. (4) Monte tudo num player como o player/index.html. Não gaste créditos nem publique nada sem o meu sim.</pre>
-  </div>
-  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
-  <div class="cartoes3">
-    <div class="bloco"><h3>Quer só ver e ouvir, sem instalar?</h3><p class="mut">Abra o <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/player/" target="_blank" rel="noopener">player de demonstração</a>, troque entre foco e relaxar e entre Kling e Agnes, e toque a música com fone.</p></div>
-    <div class="bloco"><h3>Onde está o kit?</h3><p class="mut">Não há instalador: o kit é o gerador de trilha, a comparação, o player e os pedidos, tudo na pasta pública do projeto no GitHub: <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-apps-musica-animacao</a></p></div>
-    <div class="bloco"><h3>É técnico?</h3><p class="mut">O manual da pasta vazia ao clima pronto, os comandos e os testes estão no <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">PLAYBOOK</a> e no <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao#instalação-técnica" target="_blank" rel="noopener">README</a>.</p></div>
-  </div>
-</div></div></section>
-
-<section id="video"><div class="wrap">
-  <p class="kicker">Vídeos</p>
-  <h2>Entenda em poucos minutos</h2>
-  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
-  <p class="sub">O vídeo explicativo e o vídeo curto deste kit estão sendo produzidos e entram aqui quando forem publicados.</p>
-</div></section>
-
-<section id="prova"><div class="wrap">
-  <p class="kicker">Medido</p>
-  <h2>O que foi testado, e o que não foi</h2>
-  <div class="numeros">
-    <div class="numero"><b>0,99 × 0,70</b><span>emenda do loop (1 = perfeita), Kling × Agnes, na cena de foco; na de relaxar, 0,98 × 0,84. Com o esmaecido de 0,5 s, o Agnes (foco) foi a 0,90.</span></div>
-    <div class="numero"><b>40 × 0</b><span>créditos por vídeo de 5 s: Kling (assinatura: 2.659,8 → 2.579,8 nos dois vídeos do Kling) × Agnes.</span></div>
-    <div class="numero"><b>7 de 7</b><span>testes do gerador de trilha: estéreo, o pulso certo em cada ouvido, loop sem corte, sem distorção e gravação em blocos.</span></div>
-    <div class="numero"><b>1 hora</b><span>de trilha gerada em 75 s, com cerca de 100 MB de memória; o MP3 de 1 hora ficou com 72 MB.</span></div>
-  </div>
-  <p class="sub">Emenda: abaixo de ~0,9 dá para ver o pulo quando o vídeo recomeça. Não testado: celular físico e climas além de foco e relaxar. Testes de 29/11/2026, duas cenas (foco e relaxar). Método e todos os números: comparacao/RESULTADO.md no repositório.</p>
-</div></section>
-
-<section id="perguntas"><div class="wrap"><div class="col">
-  <p class="kicker">Perguntas</p>
-  <h2>Perguntas antes de começar</h2>
-  <div class="faq">
-    <details><summary>Preciso programar?</summary><p>Não. Você cola o pedido, ouve a prévia e escolhe a ferramenta de animação. A IA roda o resto.</p></details>
-    <details><summary>Posso usar a música no YouTube?</summary><p>Sim: ela sai de código próprio, sem samples de ninguém. Imagem e animação seguem as regras de cada serviço.</p></details>
-    <details><summary>Dá para fazer uma hora de trilha?</summary><p>Sim, até duas horas por faixa. Medido: uma hora saiu em 75 segundos, usando cerca de 100 MB de memória, e o MP3 ficou com 72 MB.</p></details>
-    <details><summary>Funciona sem o Kling e sem o Agnes?</summary><p>A trilha, sim. Para o fundo, você pode usar só a imagem parada ou outra ferramenta de animação; o player aceita qualquer vídeo curto.</p></details>
-    <details><summary>Como ponho no meu app?</summary><p>O pedido monta o player. Para o app abrir sem internet, no celular e no computador, use junto o kit apps-free.</p></details>
-  </div>
-</div></div></section>
-
-<section class="fecho"><div class="wrap">
-  <h2>E você: qual clima o seu app ou a sua live precisa ter?</h2>
-  <p>Ouça o player e veja outros kits grátis no <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao" target="_blank" rel="noopener">https://linnoff88-dev.github.io/arckhe-apps-musica-animacao</a>, direto na internet.</p>
-  <div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div>
-</div></section>
-
-</main>
-
-<footer><div class="wrap">
-  <nav aria-label="Rodapé">
-    <span>apps-musica-animacao — o clima do seu app · kit do ARCKHÉ AI</span>
-    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao" target="_blank" rel="noopener">ARCKHÉ AI</a>
-    <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao" target="_blank" rel="noopener">GitHub</a>
-  </nav>
-  <button class="tema" id="tema" type="button">Tema claro</button>
-</div></footer>
-
-<script>
-(function(){
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>O clima do seu app — música por código e animação com Kling ou Agnes</title> <meta name="description" content="Kit grátis do ARCKHÉ AI. Trilha feita por código, livre de direitos, e fundo animado a partir de uma imagem no Kling ou no Agnes, testados lado a lado com custo, tempo e qualidade medidos."> <meta property="og:title" content="O clima do seu app — Kling × Agnes medidos"> <meta property="og:description" content="A música sai do código. O fundo ganha movimento. Kling e Agnes, medidos. Kit grátis no https://linnoff88-dev.github.io/arckhe-apps-musica-animacao, direto na internet."> <meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/../capa/capa.png"> <link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/"> <link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/en/"> <link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/es/"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>:root{--bg:#0a0a14;--bg2:#14141f;--card:#1a1a2e;--line:#26263a;--dash:#4b4b5a;--txt:#e8e6e0;--mut:#9a97a8;--fill:#6C67BD;--tinta:#0a0a14;--amb-t:#6C67BD;--link:#6C67BD;--foco:#6C67BD;--dica:#1a1a2e;--dica-b:#6C67BD;--sky:#697B93;color-scheme:dark}body.light{--bg:#0a0a14;--bg2:#14141f;--card:#ffffff;--line:#e1e3ea;--dash:#b4b7c4;--txt:#1a1a22;--mut:#5b5b68;--amb-t:#1a1a22;--link:#6C67BD;--foco:#1a1a22;--dica:#6C67BD;--dica-b:#6C67BD;--sky:#697B93;color-scheme:light}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}p{margin:0}a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}:focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}svg{flex:none}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}.col{max-width:760px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.topo{border-bottom:1px solid var(--line)}.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}.topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}.marca{display:inline-flex;align-items:center;gap:7px}.marca .arckhe{color:var(--sky)}.marca .pro{color:var(--pro)}.marca .sep{color:var(--mut);opacity:.6}.lang{display:inline-flex;gap:2px}.lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}.lang a.on{color:var(--txt);background:var(--bg2)}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start;padding-top:40px;padding-bottom:56px}.hero h1{letter-spacing:-.03em}.nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}body.light .nome{background:linear-gradient(transparent 55%,#6c67bd 55%);padding:0 .25em}.manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.04}.manchete .l{display:block;text-wrap:balance}.manchete em{font-style:normal;color:var(--amb-t)}body.light .manchete em{background:linear-gradient(transparent 62%,#6c67bd 62%)}.lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}body.light a.btn{text-decoration:none}.btn svg{width:18px;height:18px}.btn.ghost{background:0 0;color:var(--txt);border-color:var(--line);font-weight:600}.btn:hover{filter:brightness(1.07)}.btn.ghost:hover{border-color:var(--mut);filter:none}.fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}.fatos li{display:flex;gap:10px;align-items:flex-start}.fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}.ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}.ph svg{width:26px;height:26px}.ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}.ph span{font-size:.9rem;line-height:1.4;max-width:26em}.antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}.antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}.antesdepois .lado+.lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}.antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}.antesdepois .lado span{font-size:.9rem;max-width:none}.antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}section{padding:68px 0;border-top:1px solid var(--line)}h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}.sub{color:var(--mut);margin-top:12px;max-width:38em}.passos{margin-top:34px;display:grid;gap:16px}.passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}.passo>*{min-width:0}.passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}.n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}.passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}.quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}.tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}.tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}.tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}.porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}.porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}.ph-passo{aspect-ratio:4/3}.dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}.dica b{font-family:Sora,sans-serif;font-weight:600}.videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}.ph-short{aspect-ratio:9/16;padding:14px}.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}.lista{list-style:none;margin:0;padding:0}.lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}.lista.sim svg{color:var(--txt)}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}.tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}.tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}.tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}.tres p{padding-top:.2em}.pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}.pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}.pedido-barra p{font-size:.95rem;color:var(--mut)}.pedido-barra .btn{min-height:44px;padding:.5em 1.05em}.pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}.depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}.faq{margin-top:26px;border-top:1px solid var(--line)}.faq details{border-bottom:1px solid var(--line)}.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}.faq details[open] summary::after{content:"\2212"}.faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}.fecho{text-align:center}.fecho h2{max-width:20em;margin:0 auto}.fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}.fecho .cta{justify-content:center}footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}footer a{color:var(--mut)}footer a.arckhe{color:var(--sky)}.tema{background:0 0;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}.antesdepois{aspect-ratio:16/10}.passo{grid-template-columns:1fr;gap:18px}.ph-passo{aspect-ratio:16/9}.duas{grid-template-columns:1fr}section{padding:52px 0}}@media (max-width:480px){.wrap{padding:0 16px}.nome{margin-bottom:12px;font-size:.875rem}.antesdepois{aspect-ratio:4/3}.antesdepois .selo{top:30%}.lead{margin-top:16px}.cta{margin-top:20px}.cta .btn{flex:1 1 auto}.fatos{margin-top:20px}.bloco,.passo{padding:18px}.quem{grid-template-columns:1fr;gap:7px}.tag{margin-top:0}.n{width:40px;height:40px;line-height:40px;font-size:1.2rem}.videos{grid-template-columns:1fr 1fr;gap:12px}.ph-short{padding:10px}.pedido-barra .btn{width:100%}}:root{--azul:#3B9EFF}body.light{--azul:#0b63c4}.topo .wrap{flex-wrap:wrap}.menu{display:flex;gap:4px 18px;flex-wrap:wrap}.menu a{color:var(--mut);font-weight:600}.menu a:hover{color:var(--txt)}.marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}.marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}.marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}body.light .marcao .esp{background:linear-gradient(transparent 55%,#6c67bd 55%);padding:0 .2em}.manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}.banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}.banner img,.largo img,.pub img{display:block;width:100%;height:auto}.largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}.publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}.pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}.pub p{margin:0 18px;color:var(--mut);font-size:.97rem}.pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}.pub .usa b{color:var(--amb-t)}.passos{grid-template-columns:repeat(2,minmax(0,1fr))}.passo{grid-template-columns:1fr;display:block}.analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}.analogia b{font-family:Sora,sans-serif;font-weight:600}.jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}.jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}.jeito:first-child{border-color:var(--fill)}.jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}.jeito h3{font-size:1.35rem;font-weight:800}.jeito .bom{font-weight:600}.jeito p{font-size:.97rem}.jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}.tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}.tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}.tabela td,.tabela th{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}.tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}.bloco p+p{margin-top:12px}.medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}.mut{color:var(--mut);font-size:.97rem}.partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}.bloco .lista{margin:8px 0 12px}.videos{grid-template-columns:repeat(2,minmax(0,260px))}.short{margin:0}.short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}.short img{width:100%;height:100%;object-fit:cover;display:block}.short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}.short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}.numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}.numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}.numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}.numero span{color:var(--mut);font-size:.93rem}#prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}@media (max-width:900px){.jeitos,.publicos{grid-template-columns:1fr}.passos{grid-template-columns:1fr}.numeros{grid-template-columns:1fr 1fr}.menu{display:none}}@media (max-width:480px){.numeros{grid-template-columns:1fr}.videos{grid-template-columns:1fr 1fr}}.largo.m{max-width:760px}.hero .wrap{align-items:stretch}.hero-img{display:flex}.hero-img img{width:100%;height:100%;object-fit:cover}.largo.topo-sec{margin:0 0 40px}@media (max-width:900px){.hero-img img{height:auto;aspect-ratio:3/2}}.diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}.diag svg{width:100%;height:auto;display:block}.diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}.diag .ctl button{background:0 0;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}.diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}.nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}.nd.on rect{fill:var(--ndon);stroke:var(--amb)}.nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}.nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}.nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}.lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}.lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}.ping{font:700 12px Sora,sans-serif;fill:var(--amb)}body.light .ping{fill:#6C67BD}.tok{fill:var(--amb)}body.light .tok{fill:#6C67BD}.ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}.falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}:root{--amb:#6C67BD;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}body.light{--amb:#6C67BD;--bad:#A83426;--nd:#ffffff;--ndon:#6C67BD}.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}.h-top{grid-area:top}.h-bot{grid-area:bot}.hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}.hero .f2{grid-area:f2}.hero .f1{grid-area:f1}.hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}.hero .f1 img{aspect-ratio:16/9;object-fit:cover}.h-bot .lead{margin-top:0}.fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}.fluxo-diag{position:sticky;top:16px}.fluxo .passos{margin-top:0;grid-template-columns:1fr}.legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}.jeito .diag{margin-bottom:6px}.ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}.fluxo{grid-template-columns:1fr}.fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}}.hero .wrap{align-items:start}.h-top .lead{margin-top:18px}.h-bot{align-self:start}.hero .f1{align-self:start}.hero .f2{align-self:start;margin-top:8px}.fluxo-baixo{max-width:420px;margin:26px auto 0}.passos{grid-template-columns:1fr!important;max-width:860px}.kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}.kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}.diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}.questao:first-of-type{border-top:none;padding-top:0}.q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}.q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}.questao .sub{margin-top:12px}@media (max-width:900px){.diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}}.risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}.largo.topo-sec{margin:0}#jeitos .jeitos{gap:24px;margin-top:32px}#jeitos .tabela-wrap{margin-top:48px}#jeitos .kicker-s{margin-top:56px!important;margin-bottom:16px}#jeitos .diags3{gap:24px}@media (max-width:640px){.tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}.tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}}.kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}.frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}.tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}.tres-j b{color:var(--amb-t)}.jeitos-l{display:grid;gap:40px;margin-top:32px}.jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}.jl-txt{display:flex;flex-direction:column;gap:12px}.jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}.jl-txt h3{font-size:1.5rem;font-weight:800}.jl-txt .bom{font-weight:600}.jl-txt .origem{color:var(--mut);font-size:.9rem}.jl-txt .analogia{margin-top:4px}.cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}.cartoes3 h3{font-size:1.05rem;margin-bottom:6px}@media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}.quem-img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}.vid{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--bg2);display:block}.amostras{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px}.amostras audio{width:100%}.amostras .kicker-s{margin:6px 0 0;text-align:left}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F7F4EC;--bg2:#EFEAD9;--card:#FFFFFF;--line:#E2DACB;--txt:#23201A;--mut:#6B6459;--amb:#6C67BD;--amb2:#AA85B1;--sky:#697B93}html[data-theme=sepia]{--bg:#F1E9D8;--bg2:#E9DFC8;--card:#FBF6E9;--line:#D9CBAE;--txt:#332A1C;--mut:#7C6A50;--amb:#6C67BD;--amb2:#AA85B1;--sky:#5A6E82}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito]{--read:54ch}html[data-line-width="70"],html[data-line-width=largo]{--read:66ch}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="topo"><div class="wrap"> <span class="marca"> <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao" target="_blank" rel="noopener">Arckhé</a> <span class="sep" aria-hidden="true">-</span>  </span> <nav class="menu" aria-label="Seções"> <a href="#jeitos">As 3 peças</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#video">Vídeos</a><a href="#prova">Medido</a> </nav> <span class="lang" aria-label="Idioma"> <a class="on" href="./" aria-current="true">PT</a> <a href="en/">EN</a> <a href="es/">ES</a> </span> </div></div> <header class="hero" id="top"><div class="wrap"> <div class="h-top"> <h1> <span class="marcao"><span class="vigia">O clima</span> <span class="esp">do seu app ou da sua live</span></span><span class="vh">: </span> <span class="manchete"><span class="l">A música sai do código.</span> <span class="l">O fundo ganha movimento.</span> <span class="l"><em>Kling e Agnes, medidos.</em></span></span> </h1> <p class="lead">Você quer um app, uma live de estudo ou um vídeo calmo com trilha própria e um fundo que se mexe, sem pagar banco de músicas nem estúdio. Aqui a trilha sai de um programa que você roda, livre de direitos, e a animação sai de uma imagem no Kling ou no Agnes (duas ferramentas de IA que transformam uma imagem em vídeo). Testamos os dois com a mesma imagem e medimos custo, tempo, emenda do loop e movimento.</p> </div> <figure class="f2"><img src="../capa/capa.png" alt="O clima do seu app: música por código e animação com Kling ou Agnes" width="1400" height="788"></figure> <div class="h-bot"> <div class="cta"> <a class="btn" href="#comecar" onclick="var c=document.getElementById('copiar');if(c)c.click()">Copiar o pedido e começar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a> <a class="btn ghost" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/player/" target="_blank" rel="noopener">Ouvir e ver o player</a> </div> <ul class="fatos"> <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit grátis e aberto. Sem programar: você cola um pedido no Claude Code ou no Codex (IAs que trabalham numa pasta do seu computador).</span></li> <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A música não custa nada. A animação: Kling gasta créditos da sua assinatura; Agnes saiu de graça no teste.</span></li> <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Testado em 29/11/2026: duas cenas, mesma imagem e mesmo pedido nos dois, com os números abaixo.</span></li> </ul> </div> <figure class="f1"><img src="assets/hero.jpg" alt="Fones de ouvido e um celular envoltos por uma onda de luz azul" width="1100" height="619"></figure> </div></header> <main> <section id="resumo"><div class="wrap"><div class="col"> <p class="kicker">Em uma frase</p> <p class="frase"><strong>Você quer que o seu app tenha clima: uma trilha que ajuda a concentrar e um fundo vivo, feitos por você.</strong> Este kit gratuito traz:</p> <ul class="tres-j"> <li><b>o gerador de trilha</b>: foco, relaxar e dormir, com batida binaural e chuva, em loop sem corte (repete sem você perceber onde recomeça);</li> <li><b>a comparação Kling × Agnes</b>: a mesma imagem animada nos dois, com custo, tempo e qualidade medidos;</li> <li><b>um player de demonstração</b> e o manual da pasta vazia ao clima pronto.</li> </ul> <p class="mut">Batida binaural: cada ouvido recebe um tom um pouco diferente, e a diferença vira um pulso que se sente com fone. É música para concentração e relaxamento, não tratamento médico.</p> </div></div></section> <section id="quem"><div class="wrap"> <p class="kicker">Para quem</p> <h2>É para você se…</h2> <div class="publicos"> <article class="pub"><img class="quem-img" src="assets/quem-criador.jpg" alt="Criadora de conteúdo com fones de ouvido edita um vídeo calmo no notebook, sorrindo" loading="lazy" width="760" height="507"> <h3>Você cria vídeo ou live calma</h3> <p>Precisa de trilha sem direito autoral e de um fundo que se mexe para horas de transmissão. No programa de transmissão (como o OBS), o player do kit entra como uma página dentro da cena e repete o loop pelo tempo que a live durar.</p> <p class="usa">Usa: <b>a trilha e o loop</b></p></article> <article class="pub"><img class="quem-img" src="assets/quem-dev.jpg" alt="Desenvolvedor monta um app de foco com uma animação de chuva no monitor" loading="lazy" width="760" height="507"> <h3>Você está fazendo um app de foco</h3> <p>Quer o clima pronto para pôr no app, com os arquivos leves e um player que já funciona no navegador.</p> <p class="usa">Usa: <b>o player e o manual</b></p></article> <article class="pub"><img class="quem-img" src="assets/quem-estudante.jpg" alt="Estudante com fones estuda à noite com um app de música de foco aberto no celular" loading="lazy" width="760" height="507"> <h3>Você quer a sua trilha de estudo</h3> <p>Uma hora de foco, sem anúncio e sem assinatura de streaming, que você gera e guarda no celular.</p> <p class="usa">Usa: <b>o gerador de trilha</b></p></article> </div> </div></section> <section id="passos"><div class="wrap"> <figure class="largo topo-sec"><img src="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/" alt="O clima do seu app: música por código, batida binaural, chuva de fundo, animação Kling, animação Agnes e player no app" loading="lazy" width="1400" height="788"></figure> <hr class="risco"> <p class="kicker">Como funciona</p> <h2>Do clima escolhido ao player tocando, em 4 passos</h2> <p class="sub">Você cola um pedido (em Na prática). A IA gera uma prévia, mostra o custo da animação e só gasta depois do seu sim.</p> <div class="passos"> <article class="passo"> <header><span class="n">1</span><h3>Escolha os climas</h3></header> <div class="quem"><span class="tag">Você</span><p>Diz para que é o app: foco, relaxar, dormir, ou um clima seu.</p></div> <p class="porque"><span>Por quê</span>Cada clima tem um pulso e um ritmo de acordes diferentes.</p> </article> <article class="passo"> <header><span class="n">2</span><h3>A trilha sai do código</h3></header> <div class="quem"><span class="tag vigia">O programa</span><p>Gera a trilha do clima: acordes longos, batida binaural e chuva se você quiser, de 1 minuto a 2 horas, que repete sem você ouvir a emenda.</p></div> <p class="porque"><span>Por quê</span>Sem trechos de músicas de outras pessoas (samples) e sem banco de músicas: a trilha é sua e não tem direito autoral de ninguém.</p> </article> <article class="passo"> <header><span class="n">3</span><h3>A imagem ganha movimento</h3></header> <div class="quem"><span class="tag ia">A IA</span><p>Faz a imagem de fundo (o Codex gera imagem; no Claude Code, use uma imagem sua ou peça ao Codex) e escreve a frase do que se mexe (a chuva no vidro, o vapor da xícara).</p></div> <div class="quem"><span class="tag">Você</span><p>Escolhe Kling ou Agnes, vendo o custo de cada um. Você pede um vídeo de 5 segundos que comece e termine na imagem: o Kling cumpre quase perfeito; no Agnes a emenda aparece e se suaviza depois.</p></div> <p class="porque"><span>Por quê</span>5 segundos em loop viram horas de fundo, sem pesar no app.</p> </article> <article class="passo"> <header><span class="n">4</span><h3>Tudo entra no player</h3></header> <div class="quem"><span class="tag ia">A IA</span><p>Monta o player: o vídeo de fundo, a música, os botões de clima e o volume. Ele funciona no navegador e entra no seu app.</p></div> <p class="porque"><span>Por quê</span>Para virar app no celular e no computador sem depender do Claude, use junto o kit <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/" target="_blank" rel="noopener">apps-free</a>.</p> </article> </div> </div></section> <section id="jeitos"><div class="wrap"> <p class="kicker">As 3 peças</p> <h2>A trilha e as duas ferramentas de animação, lado a lado</h2> <p class="sub">As animações abaixo são os vídeos de verdade do teste: a mesma imagem e o mesmo pedido nas duas ferramentas.</p> <div class="jeitos-l"> <article class="jeito-l"> <div class="jl-diag"><div class="amostras"> <p class="kicker-s">Foco (1 min)</p><audio controls preload="none" src="../amostras/foco.mp3"></audio> <p class="kicker-s">Relaxar, com chuva (1 min)</p><audio controls preload="none" src="../amostras/relaxar.mp3"></audio> </div></div> <div class="jl-txt"> <p class="num">Peça 1</p> <h3>A trilha feita por código</h3> <p class="bom">Um programa gera a música de cada clima. Ouça com fone.</p> <p>Acordes longos que se fundem um no outro, um pulso diferente em cada ouvido (14 batidas por segundo no foco, 10 no relaxar, 4 no dormir) e chuva opcional. É som ambiente para fundo, não uma canção com melodia.</p> <p class="analogia"><b>Como no dia a dia:</b> o barulho de chuva que muita gente põe para estudar. Aqui você faz o seu, do tamanho que quiser.</p> <ul class="chips"><li>custo zero</li><li>1 min a 2 h</li><li>livre de direitos</li></ul> </div> </article> <article class="jeito-l"> <div class="jl-diag"><video class="vid" autoplay muted loop playsinline preload="metadata" aria-label="Animação do Kling: escrivaninha com chuva na janela, em loop"><source src="../player/midia/foco-kling.webm" type="video/webm"><source src="../player/midia/foco-kling.mp4" type="video/mp4"></video> <p class="legenda">Kling · foco · 5 s em loop</p></div> <div class="jl-txt"> <p class="num">Peça 2</p> <h3>Animação com o Kling</h3> <p class="bom">Loop quase perfeito, em alta resolução, com movimento discreto.</p> <p>O último quadro volta quase igual ao primeiro, então a repetição não aparece. A chuva e o vapor se mexem pouco. No teste, cada vídeo de 5 segundos gastou 40 créditos da assinatura. O Kling entrega o arquivo com e sem marca d'água; o kit baixa o sem marca.</p> <p class="analogia"><b>Como no dia a dia:</b> o quadro com um leve movimento na parede de um café. Calmo, e você nem percebe onde recomeça.</p> <ul class="chips"><li>40 créditos por vídeo</li><li>alta resolução (1080p)</li><li>arquivo sem marca</li></ul> </div> </article> <article class="jeito-l"> <div class="jl-diag"><video class="vid" autoplay muted loop playsinline preload="metadata" aria-label="Animação do Agnes: escrivaninha com chuva na janela, em loop"><source src="../player/midia/foco-agnes.webm" type="video/webm"><source src="../player/midia/foco-agnes.mp4" type="video/mp4"></video> <p class="legenda">Agnes · foco · 5 s em loop</p></div> <div class="jl-txt"> <p class="num">Peça 3</p> <h3>Animação com o Agnes</h3> <p class="bom">De graça no teste, sem marca e com mais movimento.</p> <p>A chuva escorre e os vagalumes piscam com mais vida. Em troca, o fim não volta exatamente ao começo e a emenda aparece. Um esmaecido de meio segundo (o fim se dissolve no começo) resolve boa parte (números em Medido).</p> <p class="analogia"><b>Como no dia a dia:</b> o GIF animado: mais vivo, mas às vezes você vê o pulo de quando ele recomeça.</p> <ul class="chips"><li>US$ 0</li><li>resolução média (720p)</li><li>sem marca</li></ul> </div> </article> </div> <div class="tabela-wrap"> <table class="tabela"> <thead><tr><th></th><th>Kling</th><th>Agnes</th></tr></thead> <tbody> <tr><th>Custo</th><td>40 créditos por vídeo de 5 s (assinatura)</td><td>US$ 0</td></tr> <tr><th>Tempo para gerar</th><td>cerca de 3 minutos</td><td>cerca de 3 minutos</td></tr> <tr><th>Resolução</th><td>1920 × 1080</td><td>1260 × 720</td></tr> <tr><th>Emenda do loop</th><td>quase invisível</td><td>aparece; melhora com o esmaecido</td></tr> <tr><th>Movimento</th><td>discreto</td><td>mais vivo</td></tr> <tr><th>Marca d'água</th><td>a versão sem marca vem junto; o kit baixa essa</td><td>não</td></tr> </tbody> </table> </div> </div></section> <section id="importantes"><div class="wrap"> <p class="kicker">Questões importantes</p> <h2>Quatro coisas para saber antes de começar</h2> <div class="questao"> <h3 class="q-tit"><span>1</span>Kling ou Agnes: qual eu uso?</h3> <p class="sub">Depende do que pesa mais para você.</p> <div class="duas"> <div class="bloco"><h3>Kling</h3><p>Quando o fundo vai repetir o dia inteiro e a emenda não pode aparecer, e você quer alta resolução.</p></div> <div class="bloco"><h3>Agnes</h3><p>Quando você quer mais movimento, sem marca e sem gastar crédito, e aceita suavizar a emenda com o esmaecido.</p></div> </div> <p class="analogia"><b>Como no dia a dia:</b> escolher entre o táxi e o ônibus. Os dois chegam; um custa mais e é mais suave, o outro é de graça e balança mais.</p> </div> <div class="questao"> <h3 class="q-tit"><span>2</span>Música feita por código soa bem?</h3> <p class="sub">Para fundo, sim. Para canção, não.</p> <div class="duas"> <div class="bloco"><h3>O que ela é</h3><p>Som ambiente: acordes longos, pulso e chuva. Feito para ficar ao fundo enquanto você trabalha, sem chamar atenção.</p></div> <div class="bloco"><h3>O que ela não é</h3><p>Não tem melodia, voz nem bateria. Ouça as duas amostras acima antes de decidir.</p></div> </div> <p class="analogia"><b>Como no dia a dia:</b> o ventilador ligado para dormir. Ninguém escuta o ventilador; ele só cobre o resto.</p> </div> <div class="questao"> <h3 class="q-tit"><span>3</span>A batida binaural faz efeito?</h3> <p class="sub">É música para concentrar e relaxar, não remédio.</p> <div class="duas"> <div class="bloco"><h3>Como funciona</h3><p>Cada ouvido recebe um tom um pouco diferente; o cérebro percebe a diferença como um pulso. Só funciona com fone de ouvido.</p></div> <div class="bloco"><h3>O que o kit não diz</h3><p>O kit não promete efeito no cérebro nem trata nada. Ele só gera o som, com o pulso exato que você escolher.</p></div> </div> <p class="analogia"><b>Como no dia a dia:</b> a música calma da sala de espera. Ajuda a criar o clima; não cura ninguém.</p> </div> <div class="questao"> <h3 class="q-tit"><span>4</span>De quem são a música e os vídeos?</h3> <p class="sub">A música é sua. Imagem e vídeo seguem as regras de quem gerou.</p> <div class="duas"> <div class="bloco"><h3>Música</h3><p>Sai de código próprio, sem samples de ninguém: você pode usar no app, em vídeo e em live.</p></div> <div class="bloco"><h3>Imagem e animação</h3><p>Seguem os termos de cada serviço (o gerador da imagem, o Kling, o Agnes). Confira antes de vender o app.</p></div> </div> <p class="analogia"><b>Como no dia a dia:</b> a foto que você tirou é sua; a que veio do banco de imagens tem a licença do banco.</p> </div> </div></section> <section id="precisa"><div class="wrap"> <p class="kicker">Antes de começar</p> <h2>O que você precisa ter, e o que o kit não promete</h2> <div class="duas"> <div class="bloco"> <h3>Você precisa de</h3> <ul class="lista sim"> <li><div><strong>O Claude Code ou o Codex.</strong><span>É nelas que você cola o pedido. Se faltar algum programa no computador, a IA avisa e pede o seu sim.</span></div></li> <li><div><strong>Para animar, uma das duas contas.</strong><span>Kling (assinatura com créditos, em kling.ai) ou Agnes AI (uma chave de acesso que o serviço dá a quem tem conta, usada pelo kit videos-agnes, que a IA instala junto; no teste, o uso saiu de graça; veja o <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/" target="_blank" rel="noopener">guia do Agnes</a>).</span></div></li> <li><div><strong>Fone de ouvido.</strong><span>Para ouvir a batida binaural.</span></div></li> </ul> </div> <div class="bloco"> <h3>O kit não promete</h3> <ul class="lista"> <li><div><strong>Canção com melodia.</strong><span>A trilha é som ambiente.</span></div></li> <li><div><strong>Que os preços fiquem iguais.</strong><span>Créditos do Kling e a gratuidade do Agnes são de 29/11/2026.</span></div></li> <li><div><strong>Que o Kling sempre entregue a versão sem marca.</strong><span>Ela veio no teste de 29/11/2026 (plano Pro); confira as regras do seu plano.</span></div></li> </ul> </div> </div> </div></section> <section id="comecar"><div class="wrap"><div class="col"> <p class="kicker">Na prática</p> <h2>Para começar, cole este pedido na sua IA</h2> <ol class="tres"> <li><p>Abra o Claude Code ou o Codex numa pasta nova do seu computador.</p></li> <li><p>Cole o pedido e troque os climas pelos do seu app.</p></li> <li><p>Ouça a prévia, veja o custo da animação e diga sim ao que quiser.</p></li> </ol> <div class="pedido"> <div class="pedido-barra"> <p>O texto é para a IA. Você não precisa entender, só copiar.</p> <button class="btn" id="copiar" type="button"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button> </div> <pre id="pedidoTxt">Leia o repositório https://github.com/linnoff88-dev/arckhe-apps-musica-animacao (README, PLAYBOOK.md, musica/, comparacao/ e player/). Quero música e animação para o meu app, nestes climas: [EX.: foco, relaxar]. (1) Gere a trilha de cada clima com musica/gerar_musica.py (uma prévia de 1 minuto primeiro; a faixa longa só depois do meu ok). (2) Para cada clima, gere a imagem de fundo (se você não gera imagem, me diga e eu trago uma minha) e escreva a frase de movimento em inglês, no formato de comparacao/prompts/. (3) Me mostre o custo de animar com o Kling (créditos da minha assinatura) e com o Agnes, e espere eu escolher. (4) Monte tudo num player como o player/index.html. Não gaste créditos nem publique nada sem o meu sim.</pre> </div> <span class="vh" id="aviso" role="status" aria-live="polite"></span> <div class="cartoes3"> <div class="bloco"><h3>Quer só ver e ouvir, sem instalar?</h3><p class="mut">Abra o <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/player/" target="_blank" rel="noopener">player de demonstração</a>, troque entre foco e relaxar e entre Kling e Agnes, e toque a música com fone.</p></div> <div class="bloco"><h3>Onde está o kit?</h3><p class="mut">Não há instalador: o kit é o gerador de trilha, a comparação, o player e os pedidos, tudo na pasta pública do projeto no GitHub: <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-apps-musica-animacao</a></p></div> <div class="bloco"><h3>É técnico?</h3><p class="mut">O manual da pasta vazia ao clima pronto, os comandos e os testes estão no <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">PLAYBOOK</a> e no <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao#instalação-técnica" target="_blank" rel="noopener">README</a>.</p></div> </div> </div></div></section> <section id="video"><div class="wrap"> <p class="kicker">Vídeos</p> <h2>Entenda em poucos minutos</h2> <p class="sub">O vídeo explicativo e o vídeo curto deste kit estão sendo produzidos e entram aqui quando forem publicados.</p> </div></section> <section id="prova"><div class="wrap"> <p class="kicker">Medido</p> <h2>O que foi testado, e o que não foi</h2> <div class="numeros"> <div class="numero"><b>0,99 × 0,70</b><span>emenda do loop (1 = perfeita), Kling × Agnes, na cena de foco; na de relaxar, 0,98 × 0,84. Com o esmaecido de 0,5 s, o Agnes (foco) foi a 0,90.</span></div> <div class="numero"><b>40 × 0</b><span>créditos por vídeo de 5 s: Kling (assinatura: 2.659,8 → 2.579,8 nos dois vídeos do Kling) × Agnes.</span></div> <div class="numero"><b>7 de 7</b><span>testes do gerador de trilha: estéreo, o pulso certo em cada ouvido, loop sem corte, sem distorção e gravação em blocos.</span></div> <div class="numero"><b>1 hora</b><span>de trilha gerada em 75 s, com cerca de 100 MB de memória; o MP3 de 1 hora ficou com 72 MB.</span></div> </div> <p class="sub">Emenda: abaixo de ~0,9 dá para ver o pulo quando o vídeo recomeça. Não testado: celular físico e climas além de foco e relaxar. Testes de 29/11/2026, duas cenas (foco e relaxar). Método e todos os números: comparacao/RESULTADO.md no repositório.</p> </div></section> <section id="perguntas"><div class="wrap"><div class="col"> <p class="kicker">Perguntas</p> <h2>Perguntas antes de começar</h2> <div class="faq"> <details><summary>Preciso programar?</summary><p>Não. Você cola o pedido, ouve a prévia e escolhe a ferramenta de animação. A IA roda o resto.</p></details> <details><summary>Posso usar a música no YouTube?</summary><p>Sim: ela sai de código próprio, sem samples de ninguém. Imagem e animação seguem as regras de cada serviço.</p></details> <details><summary>Dá para fazer uma hora de trilha?</summary><p>Sim, até duas horas por faixa. Medido: uma hora saiu em 75 segundos, usando cerca de 100 MB de memória, e o MP3 ficou com 72 MB.</p></details> <details><summary>Funciona sem o Kling e sem o Agnes?</summary><p>A trilha, sim. Para o fundo, você pode usar só a imagem parada ou outra ferramenta de animação; o player aceita qualquer vídeo curto.</p></details> <details><summary>Como ponho no meu app?</summary><p>O pedido monta o player. Para o app abrir sem internet, no celular e no computador, use junto o kit apps-free.</p></details> </div> </div></div></section> <section class="fecho"><div class="wrap"> <h2>E você: qual clima o seu app ou a sua live precisa ter?</h2> <p>Ouça o player e veja outros kits grátis no <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao" target="_blank" rel="noopener">https://linnoff88-dev.github.io/arckhe-apps-musica-animacao</a>, direto na internet.</p> <div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div> </div></section> </main> <footer><div class="wrap"> <nav aria-label="Rodapé"> <span>apps-musica-animacao — o clima do seu app · kit do Arckhé</span> <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao" target="_blank" rel="noopener">Arckhé</a> <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao" target="_blank" rel="noopener">GitHub</a> </nav> <button class="tema" id="tema" type="button">Tema claro</button> </div></footer> <script> (function(){
   /* tema: sai do topo e vai para o rodapé */
   var K='apps-musica-animacao-theme', b=document.body, t=document.getElementById('tema');
   function rot(){ t.textContent = b.classList.contains('light') ? 'Tema escuro' : 'Tema claro'; }
@@ -698,10 +62,7 @@
       setTimeout(fim(falhou),1500);   /* se o navegador não responder, deixa o texto selecionado */
     }else{ falhou(); }
   });
-})();
-</script>
-<script>
-/* Diagramas: um único loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
+})(); </script> <script> /* Diagramas: um único loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
 (function(){
   var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var MOVE=650, PAUSA_FIM=1600;
@@ -735,8 +96,45 @@
     diags.forEach(function(d){if(!d.vis||!d.play)return;algum=true;d.t+=dt;if(d.t>=d.total){d.t=0}desenha(d,d.t)});
     if(algum)requestAnimationFrame(loop);else rodando=false}
   kick();
-})();
-</script>
-
-</body>
-</html>
+})(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

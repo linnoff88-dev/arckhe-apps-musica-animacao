@@ -1,6 +1,6 @@
 # apps-musica-animacao — el ambiente de tu app
 
-[![El ambiente de tu app: música por código y animación con Kling o Agnes](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/es/)
+[![El ambiente de tu app: música por código y animación con Kling o Agnes](https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/)](https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 

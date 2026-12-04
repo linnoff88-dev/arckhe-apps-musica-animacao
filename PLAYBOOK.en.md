@@ -78,7 +78,7 @@ CLIMAS = {
 ### Step 3 — The image for each mood · 🤖 Claude Code/Codex
 
 ```text
-Generate a 16:9 image for the [foco] mood, soft carckhetic illustration style, with no text or logo, with a
+Generate a 16:9 image for the [foco] mood, soft cinematic illustration style, with no text or logo, with a
 stable composition (nothing cut off at the edges), and save it to comparacao/cenas/foco.png. Also write
 comparacao/prompts/foco.txt: one sentence in English describing what moves (e.g. rain on the window, steam from the cup), ending
 with "Static camera, no people, no text."
@@ -130,7 +130,7 @@ Why MP4 **and** WebM: open-source Chromium (without H.264) only plays WebM; the 
 
 ### Step 6 — Put it in your app · 🤖 Claude Code/Codex
 
-Request 6 in `prompts/PEDIDOS.md`. If the app is a Claude app, follow the [apps-free](https://github.com/linnoff88-dev/apps-free) kit
+Request 6 in `prompts/PEDIDOS.md`. If the app is a Claude app, follow the [apps-free](https://github.com/linnoff88-dev/arckhe-apps-free) kit
 so it opens without internet, on phone and computer.
 
 ## 5. Scheduling and monitoring
@@ -151,5 +151,5 @@ runs `.github/workflows/pages.yml` (`gh run list --limit 3` → `completed succe
 ## 7. Next steps
 
 - New mood (request 3) and long track (request 2).
-- Put the player in your personal app with [apps-free](https://github.com/linnoff88-dev/apps-free).
-- Before depending on a Claude app, see what locks you into it: [claudeapps-armadilha](https://github.com/linnoff88-dev/claudeapps-armadilha).
+- Put the player in your personal app with [apps-free](https://github.com/linnoff88-dev/arckhe-apps-free).
+- Before depending on a Claude app, see what locks you into it: [claudeapps-armadilha](https://github.com/linnoff88-dev/arckhe-claudeapps-armadilha).

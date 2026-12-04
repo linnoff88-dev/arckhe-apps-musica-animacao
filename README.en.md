@@ -1,6 +1,6 @@
 # apps-musica-animacao — your app's mood
 
-[![Your app's mood: music from code and animation with Kling or Agnes](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/en/)
+[![Your app's mood: music from code and animation with Kling or Agnes](https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/)](https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 

@@ -78,7 +78,7 @@ CLIMAS = {
 ### Paso 3 — La imagen de cada ambiente · 🤖 Claude Code/Codex
 
 ```text
-Genera una imagen 16:9 para el ambiente [foco], con estilo de ilustración carckhetográfica suave, sin texto ni logotipo, con
+Genera una imagen 16:9 para el ambiente [foco], con estilo de ilustración cinematográfica suave, sin texto ni logotipo, con
 composición estable (nada cortado en el borde), y guárdala en comparacao/cenas/foco.png. Escribe también
 comparacao/prompts/foco.txt: una frase en inglés sobre lo que se mueve (ej.: lluvia en el vidrio, vapor de la taza), que termine
 con "Static camera, no people, no text."
@@ -130,7 +130,7 @@ Por qué MP4 **y** WebM: el Chromium abierto (sin H.264) solo reproduce el WebM;
 
 ### Paso 6 — Ponlo en tu app · 🤖 Claude Code/Codex
 
-Pedido 6 de `prompts/PEDIDOS.md`. Si la app es de Claude, sigue el kit [apps-free](https://github.com/linnoff88-dev/apps-free)
+Pedido 6 de `prompts/PEDIDOS.md`. Si la app es de Claude, sigue el kit [apps-free](https://github.com/linnoff88-dev/arckhe-apps-free)
 para que abra sin internet, en el celular y en la computadora.
 
 ## 5. Programación y monitoreo
@@ -151,5 +151,5 @@ ejecuta `.github/workflows/pages.yml` (`gh run list --limit 3` → `completed su
 ## 7. Próximos pasos
 
 - Ambiente nuevo (pedido 3) y pista larga (pedido 2).
-- Pon el reproductor en tu app personal con [apps-free](https://github.com/linnoff88-dev/apps-free).
-- Antes de depender de una app de Claude, mira qué la ata: [claudeapps-armadilha](https://github.com/linnoff88-dev/claudeapps-armadilha).
+- Pon el reproductor en tu app personal con [apps-free](https://github.com/linnoff88-dev/arckhe-apps-free).
+- Antes de depender de una app de Claude, mira qué la ata: [claudeapps-armadilha](https://github.com/linnoff88-dev/arckhe-claudeapps-armadilha).

@@ -1,55 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>arckhe-apps-musica-animacao — ARCKHÉ AI</title>
-<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/capa/favicon.ico" type="image/x-icon">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
-.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
-.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
-.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
-.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
-.nav a:hover{border-color:#6C67BD;color:#6C67BD}
-.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
-.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
-.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
-.wrap p{margin:.8rem 0}
-.wrap strong{color:#AA85B1}
-.wrap a{color:#697B93}
-.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
-.wrap li{margin:.4rem 0}
-pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
-code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
-th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
-td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
-img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
-.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
-.rodape a{color:#697B93}
-</style>
-</head>
-<body>
-<div class="hero"><h1>arckhe-apps-musica-animacao</h1><p>🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)</p></div>
-<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/">Guia</a></div>
-<div class="wrap">
-<h1>apps-musica-animacao — o clima do seu app</h1>
-<p><a href="capa/capa.png">![O clima do seu app: música por código e animação com Kling ou Agnes</a>](https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/)</p>
-<p><strong>🇧🇷 <a href="README.md">Português</a> · 🇺🇸 <a href="README.en.md">English</a> · 🇪🇸 <a href="README.es.md">Español</a></strong></p>
-<h2>O que é</h2>
-<p>Um app de foco, estudo ou relaxamento precisa de trilha e de um fundo que se mexe. Este kit gratuito mostra como fazer</p>
-<p>os dois sem banco de músicas pago e sem estúdio: a <strong>música sai de código</strong> (Python: acordes longos, batida binaural e</p>
-<p>chuva, em loop sem corte, livre de direitos) e a <strong>animação sai de uma imagem</strong> que ganha movimento no <strong>Kling</strong> ou no</p>
-<p><strong>Agnes</strong>. Os dois foram testados lado a lado, com a mesma imagem e o mesmo pedido, e o resultado está medido. Traz um</p>
-<p>player de demonstração, pedidos prontos e o manual da pasta vazia ao clima pronto.</p>
-<h2>📖 Guia de uso</h2>
-<p>Guia: <strong>https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/</strong> · Player ao vivo: <strong>https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/player/</strong></p>
-<h2>Para começar (sem programar)</h2>
-<p>Abra o Claude Code ou o Codex numa pasta nova e cole:</p>
-<pre>
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>arckhe-apps-musica-animacao — ARCKHÉ AI</title> <link rel="icon" href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/capa/favicon.ico" type="image/x-icon"> <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6c67bd,#697b93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.hero p{color:#aa85b1;margin:1rem auto;max-width:700px}.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}.nav a{color:#697b93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}.nav a:hover{border-color:#6c67bd;color:#6c67bd}.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}.wrap h2{color:#6c67bd;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}.wrap h3{color:#aa85b1;font-size:1.05rem;margin:1rem 0 .5rem}.wrap p{margin:.8rem 0}.wrap strong{color:#aa85b1}.wrap a{color:#697b93}.wrap ol,.wrap ul{margin:.8rem 0 .8rem 1.3rem}.wrap li{margin:.4rem 0}pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#aa85b1;font-size:.9em}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}th{background:#14141f;color:#6c67bd;text-align:left;padding:.6rem;border:1px solid #26263a}td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}.rodape a{color:#697b93}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="hero"><h1>arckhe-apps-musica-animacao</h1><p>🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)</p></div> <div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/">Guia</a></div> <div class="wrap"> <h1>apps-musica-animacao — o clima do seu app</h1> <p><a href="capa/capa.png">![O clima do seu app: música por código e animação com Kling ou Agnes</a>](https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/)</p> <p><strong>🇧🇷 <a href="README.md">Português</a> · 🇺🇸 <a href="README.en.md">English</a> · 🇪🇸 <a href="README.es.md">Español</a></strong></p> <h2>O que é</h2> <p>Um app de foco, estudo ou relaxamento precisa de trilha e de um fundo que se mexe. Este kit gratuito mostra como fazer</p> <p>os dois sem banco de músicas pago e sem estúdio: a <strong>música sai de código</strong> (Python: acordes longos, batida binaural e</p> <p>chuva, em loop sem corte, livre de direitos) e a <strong>animação sai de uma imagem</strong> que ganha movimento no <strong>Kling</strong> ou no</p> <p><strong>Agnes</strong>. Os dois foram testados lado a lado, com a mesma imagem e o mesmo pedido, e o resultado está medido. Traz um</p> <p>player de demonstração, pedidos prontos e o manual da pasta vazia ao clima pronto.</p> <h2>📖 Guia de uso</h2> <p>Guia: <strong>https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/guia/</strong> · Player ao vivo: <strong>https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/player/</strong></p> <h2>Para começar (sem programar)</h2> <p>Abra o Claude Code ou o Codex numa pasta nova e cole:</p> <pre>
 Leia o repositório https://github.com/linnoff88-dev/arckhe-apps-musica-animacao (README, PLAYBOOK.md, musica/, comparacao/ e
 player/). Quero música e animação para o meu app, nestes climas: [EX.: foco, relaxar]. (1) Gere a trilha de cada clima
 com musica/gerar_musica.py (uma prévia de 1 minuto primeiro; a faixa longa só depois do meu ok). (2) Para cada clima,
@@ -57,23 +37,7 @@ gere a imagem de fundo (se você não gera imagem, me diga e eu trago uma minha)
 inglês, no formato de comparacao/prompts/. (3) Me mostre o custo
 de animar com o Kling (créditos da minha assinatura) e com o Agnes, e espere eu escolher. (4) Monte tudo num player como
 o player/index.html. Não gaste créditos nem publique nada sem o meu sim.
-</pre>
-<p>Mais pedidos: <a href="prompts/PEDIDOS.md">prompts/PEDIDOS.md</a>.</p>
-<h2>Kling × Agnes, medido em 29/11/2026</h2>
-<table>
-<tr><th></th><th>Kling (v3.0, assinatura)</th><th>Agnes (2.5 flash)</th></tr>
-<tr><th>Custo</th><th>40 créditos por vídeo de 5 s</th><th>US$ 0</th></tr>
-<tr><th>Tempo</th><th>~3 min</th><th>~3 min</th></tr>
-<tr><th>Resolução</th><th>1080p</th><th>720p</th></tr>
-<tr><th>Emenda do loop (1 = perfeita)</th><th>0,98 a 0,99</th><th>0,70 a 0,84 (0,90 com esmaecido)</th></tr>
-<tr><th>Movimento</th><th>sutil (quase parado)</th><th>mais vivo</th></tr>
-<tr><th>Marca d&#x27;água</th><th>a versão sem marca vem junto na resposta (o kit baixa essa)</th><th>não</th></tr>
-</table>
-<p>Detalhes e método: <a href="comparacao/RESULTADO.md">comparacao/RESULTADO.md</a>.</p>
-<p>---</p>
-<h2>Instalação técnica</h2>
-<p>Manual completo: <strong><a href="PLAYBOOK.md">PLAYBOOK.md</a></strong>.</p>
-<pre>
+</pre> <p>Mais pedidos: <a href="prompts/PEDIDOS.md">prompts/PEDIDOS.md</a>.</p> <h2>Kling × Agnes, medido em 29/11/2026</h2> <table> <tr><th></th><th>Kling (v3.0, assinatura)</th><th>Agnes (2.5 flash)</th></tr> <tr><th>Custo</th><th>40 créditos por vídeo de 5 s</th><th>US$ 0</th></tr> <tr><th>Tempo</th><th>~3 min</th><th>~3 min</th></tr> <tr><th>Resolução</th><th>1080p</th><th>720p</th></tr> <tr><th>Emenda do loop (1 = perfeita)</th><th>0,98 a 0,99</th><th>0,70 a 0,84 (0,90 com esmaecido)</th></tr> <tr><th>Movimento</th><th>sutil (quase parado)</th><th>mais vivo</th></tr> <tr><th>Marca d&#x27;água</th><th>a versão sem marca vem junto na resposta (o kit baixa essa)</th><th>não</th></tr> </table> <p>Detalhes e método: <a href="comparacao/RESULTADO.md">comparacao/RESULTADO.md</a>.</p> <p>---</p> <h2>Instalação técnica</h2> <p>Manual completo: <strong><a href="PLAYBOOK.md">PLAYBOOK.md</a></strong>.</p> <pre>
 git clone https://github.com/linnoff88-dev/arckhe-apps-musica-animacao &amp;&amp; cd apps-musica-animacao
 pip install numpy                                           # única dependência do gerador
 python3 -m unittest discover -s musica -v                   # 7 testes
@@ -86,51 +50,45 @@ bash comparacao/comparar.sh foco                            # Kling (CLI kling) 
 # player
 python3 -m http.server 18767 --bind 127.0.0.1 &amp;             # abra http://127.0.0.1:18767/player/
 NODE_PATH=&lt;node_modules com playwright&gt; node testes/player.mjs http://127.0.0.1:18767/player/
-</pre>
-<h3>Como a música é feita</h3>
-<table>
-<tr><th>Peça</th><th>O que é</th><th>Onde</th></tr>
-<tr><th>batida binaural</th><th>esquerda na portadora, direita portadora + batida (foco 14 Hz, relaxar 10 Hz, dormir 4 Hz)</th><th>`_sinal()`</th></tr>
-<tr><th>pad</th><th>4 acordes de 3 notas, cada um se fundindo no próximo (8 a 16 s)</th><th>`_sinal()`</th></tr>
-<tr><th>chuva</th><th>ruído rosa de 20 s que repete sem emenda, com leve atraso entre os ouvidos</th><th>`ruido_rosa()`</th></tr>
-<tr><th>loop sem corte</th><th>os últimos 2 s se fundem no começo</th><th>`_blocos()`</th></tr>
-<tr><th>faixa longa</th><th>grava em blocos de 10 s (1 h: 75 s e ~100 MB de memória, medido)</th><th>`gerar_arquivo()`</th></tr>
-<tr><th>volume</th><th>normalizado a ~-1 dBFS, nunca distorce</th><th>`gerar()`</th></tr>
-</table>
-<h3>Arquivos</h3>
-<table>
-<tr><th>Arquivo</th><th>O que é</th></tr>
-<tr><th>`musica/gerar_musica.py`</th><th>o gerador (Python + numpy, sem samples)</th></tr>
-<tr><th>`musica/test_gerar_musica.py`</th><th>7 testes: estéreo, batida certa em cada ouvido, loop, chuva, WAV, gravação em blocos, limites</th></tr>
-<tr><th>`comparacao/`</th><th>cenas, prompts, `comparar.sh`, resultados e `RESULTADO.md`</th></tr>
-<tr><th>`player/`</th><th>player de demonstração (MP4 e WebM, MP3)</th></tr>
-<tr><th>`testes/player.mjs`</th><th>teste do player no navegador</th></tr>
-<tr><th>`amostras/`</th><th>1 minuto de foco e de relaxar (com chuva)</th></tr>
-<tr><th>`guia/`</th><th>o guia (PT, `en/`, `es/`)</th></tr>
-</table>
-<h2>O processo, do início ao fim</h2>
-<p>🧠 sessão com o Nei · ⚙️ script · 🤖 IA da pessoa (Claude Code/Codex)</p>
-<table>
-<tr><th>#</th><th>Passo</th><th>Comando / o que acontece</th><th>Quem</th></tr>
-<tr><th>1</th><th>Cenas</th><th>Codex `image_gen` → `comparacao/cenas/*.png`</th><th>🧠</th></tr>
-<tr><th>2</th><th>Animação</th><th>`comparacao/comparar.sh &lt;cena&gt;` (Kling pela assinatura + Agnes) → `RESULTADO.md`</th><th>⚙️</th></tr>
-<tr><th>3</th><th>Música</th><th>`musica/gerar_musica.py` + testes (6)</th><th>⚙️</th></tr>
-<tr><th>4</th><th>Player</th><th>`player/` + `testes/player.mjs`</th><th>🧠 ⚙️</th></tr>
-<tr><th>5</th><th>Guia</th><th>PT → `arckhe-traduz` → EN/ES; revisor independente</th><th>🧠</th></tr>
-<tr><th>6</th><th>Publicar</th><th>`git push` (Pages publica guia e player) + portal</th><th>🧠</th></tr>
-<tr><th>7</th><th>Vídeos</th><th>explicavideo + reel r7ex no lives3; embed no `#video`</th><th>🧠 ⚙️</th></tr>
-<tr><th>8</th><th>Telegram</th><th>tópico no ARCKHÉ AI.MUSICAL</th><th>🧠</th></tr>
-</table>
-<h2>Roadmap · Playbook · Kit</h2>
-<ul>
-<li><strong>Roadmap</strong>: o guia. · <strong>Playbook</strong>: <a href="PLAYBOOK.md">PLAYBOOK.md</a>. · <strong>Kit</strong>: <code>musica/</code>, <code>comparacao/</code>, <code>player/</code>, <code>testes/</code>.</li>
-</ul>
-<h2>Licença e uso</h2>
-<p>A música gerada é sua (código próprio, sem samples). Imagens e vídeos gerados seguem os termos de cada serviço</p>
-<p>(Codex/OpenAI, Kling, Agnes). Batida binaural é música para concentração e relaxamento, não é tratamento médico.</p>
-<p>---</p>
-<p>Kit grátis do <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao">ARCKHÉ AI</a>.</p>
-</div>
-<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao">arckhe-apps-musica-animacao</a></div>
-</body>
-</html>
+</pre> <h3>Como a música é feita</h3> <table> <tr><th>Peça</th><th>O que é</th><th>Onde</th></tr> <tr><th>batida binaural</th><th>esquerda na portadora, direita portadora + batida (foco 14 Hz, relaxar 10 Hz, dormir 4 Hz)</th><th>`_sinal()`</th></tr> <tr><th>pad</th><th>4 acordes de 3 notas, cada um se fundindo no próximo (8 a 16 s)</th><th>`_sinal()`</th></tr> <tr><th>chuva</th><th>ruído rosa de 20 s que repete sem emenda, com leve atraso entre os ouvidos</th><th>`ruido_rosa()`</th></tr> <tr><th>loop sem corte</th><th>os últimos 2 s se fundem no começo</th><th>`_blocos()`</th></tr> <tr><th>faixa longa</th><th>grava em blocos de 10 s (1 h: 75 s e ~100 MB de memória, medido)</th><th>`gerar_arquivo()`</th></tr> <tr><th>volume</th><th>normalizado a ~-1 dBFS, nunca distorce</th><th>`gerar()`</th></tr> </table> <h3>Arquivos</h3> <table> <tr><th>Arquivo</th><th>O que é</th></tr> <tr><th>`musica/gerar_musica.py`</th><th>o gerador (Python + numpy, sem samples)</th></tr> <tr><th>`musica/test_gerar_musica.py`</th><th>7 testes: estéreo, batida certa em cada ouvido, loop, chuva, WAV, gravação em blocos, limites</th></tr> <tr><th>`comparacao/`</th><th>cenas, prompts, `comparar.sh`, resultados e `RESULTADO.md`</th></tr> <tr><th>`player/`</th><th>player de demonstração (MP4 e WebM, MP3)</th></tr> <tr><th>`testes/player.mjs`</th><th>teste do player no navegador</th></tr> <tr><th>`amostras/`</th><th>1 minuto de foco e de relaxar (com chuva)</th></tr> <tr><th>`guia/`</th><th>o guia (PT, `en/`, `es/`)</th></tr> </table> <h2>O processo, do início ao fim</h2> <p>🧠 sessão com o Nei · ⚙️ script · 🤖 IA da pessoa (Claude Code/Codex)</p> <table> <tr><th>#</th><th>Passo</th><th>Comando / o que acontece</th><th>Quem</th></tr> <tr><th>1</th><th>Cenas</th><th>Codex `image_gen` → `comparacao/cenas/*.png`</th><th>🧠</th></tr> <tr><th>2</th><th>Animação</th><th>`comparacao/comparar.sh &lt;cena&gt;` (Kling pela assinatura + Agnes) → `RESULTADO.md`</th><th>⚙️</th></tr> <tr><th>3</th><th>Música</th><th>`musica/gerar_musica.py` + testes (6)</th><th>⚙️</th></tr> <tr><th>4</th><th>Player</th><th>`player/` + `testes/player.mjs`</th><th>🧠 ⚙️</th></tr> <tr><th>5</th><th>Guia</th><th>PT → `arckhe-traduz` → EN/ES; revisor independente</th><th>🧠</th></tr> <tr><th>6</th><th>Publicar</th><th>`git push` (Pages publica guia e player) + portal</th><th>🧠</th></tr> <tr><th>7</th><th>Vídeos</th><th>explicavideo + reel r7ex no lives3; embed no `#video`</th><th>🧠 ⚙️</th></tr> <tr><th>8</th><th>Telegram</th><th>tópico no ARCKHÉ AI.MUSICAL</th><th>🧠</th></tr> </table> <h2>Roadmap · Playbook · Kit</h2> <ul> <li><strong>Roadmap</strong>: o guia. · <strong>Playbook</strong>: <a href="PLAYBOOK.md">PLAYBOOK.md</a>. · <strong>Kit</strong>: <code>musica/</code>, <code>comparacao/</code>, <code>player/</code>, <code>testes/</code>.</li> </ul> <h2>Licença e uso</h2> <p>A música gerada é sua (código próprio, sem samples). Imagens e vídeos gerados seguem os termos de cada serviço</p> <p>(Codex/OpenAI, Kling, Agnes). Batida binaural é música para concentração e relaxamento, não é tratamento médico.</p> <p>---</p> <p>Kit grátis do <a href="https://linnoff88-dev.github.io/arckhe-apps-musica-animacao">Arckhé</a>.</p> </div> <div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-apps-musica-animacao">arckhe-apps-musica-animacao</a></div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
