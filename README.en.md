@@ -115,4 +115,4 @@ The generated music is yours (own code, no samples). Generated images and videos
 
 ---
 
-Free kit from [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-apps-musica-animacao).
+Free kit from [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-apps-musica-animacao/).
